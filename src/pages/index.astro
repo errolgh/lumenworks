@@ -59,7 +59,7 @@ const FAQ = [
           <div><dt>Move-outs</dt><dd>from {money(price('move', HOMES[0].home))}</dd></div>
         </dl>
       </div>
-      <Glint class="hero-art" photo={HERO_PHOTO} alt="A freshly cleaned kitchen" band />
+      <Glint class="hero-art" photo={HERO_PHOTO} alt="A freshly cleaned open kitchen and living area with shining hardwood floors" />
     </div>
   </section>
 
@@ -80,7 +80,7 @@ const FAQ = [
       <h2 class="svc-h">Cleaning for the homes you live in, move out of and rent out</h2>
 
       <div class="row">
-        <Glint class="row-art" photo={HOMES_PHOTO} alt="A clean, sunlit living room" words="Clean once. Then keep it that way." tags={['Deep cleans', 'Weekly', 'Every 2 weeks', 'Monthly']} />
+        <Glint class="row-art" photo={HOMES_PHOTO} alt="A freshly cleaned hallway with shining hardwood floors" words="Clean once. Then keep it that way." tags={['Deep cleans', 'Weekly', 'Every 2 weeks', 'Monthly']} />
         <div class="row-copy">
           <h3>Homes</h3>
           <p>A <strong>deep clean</strong> for a first visit or a full reset, then <strong>regular cleaning</strong> every week, every two weeks or once a month to keep it there. Repeat visits are up to {REPEAT_PCT.week}% off.</p>
@@ -95,7 +95,7 @@ const FAQ = [
       </div>
 
       <div class="row row-rev">
-        <Glint class="row-art" photo={RENTALS_PHOTO} alt="An empty, freshly cleaned apartment" words="Ready for the walkthrough, the keys or the next guest." tags={['Move-in', 'Move-out', 'Landlords', 'Airbnb hosts']} />
+        <Glint class="row-art" photo={RENTALS_PHOTO} alt="An empty bedroom after a move-out clean" words="Ready for the walkthrough, the keys or the next guest." tags={['Move-in', 'Move-out', 'Landlords', 'Airbnb hosts']} />
         <div class="row-copy">
           <h3>Moves and rentals</h3>
           <p><strong>Move-in and move-out cleans</strong> for the walkthrough, the new keys or the deposit check. <strong>Rental turnovers</strong> for landlords, property managers and short-term rental hosts, scheduled around your check-outs.</p>
@@ -159,7 +159,7 @@ const FAQ = [
     <div class="wrap">
       <p class="eyebrow">Recent work</p>
       <h2>See the difference</h2>
-      <p class="lede">Drag the slider. Every LumenWorks clean ends with photos like these, sent to you before you pay.</p>
+      <p class="lede">Drag the slider. Every LumenWorks clean ends with photos like these, sent to you before you pay. Shown here: jobs from Errol's past work.</p>
       <div class="ba-grid">
         {pairs.map((p) => <BeforeAfter before={p.before} after={p.after} caption={p.caption} />)}
       </div>
@@ -177,6 +177,10 @@ const FAQ = [
         <li><span class="num">3</span><h3>We clean to the checklist</h3><p>Every room, the same standard, every time. We text when we arrive and when we finish.</p></li>
         <li><span class="num">4</span><h3>See it, then pay</h3><p>You get before and after photos, then a secure invoice for the balance.</p></li>
       </ol>
+      <div class="how-cta">
+        <a class="btn btn-amber" href={SITE.quoteUrl}>Get my free quote</a>
+        <span>Takes about a minute. Or <a href={SITE.smsHref}>text {SITE.phone}</a>.</span>
+      </div>
     </div>
   </section>
 
@@ -188,7 +192,6 @@ const FAQ = [
       </div>
       <div class="about-copy">
         <p class="eyebrow">About</p>
-        <h2>Hi, I'm Errol.</h2>
         <p>I've cleaned homes, offices and short-term rentals for years, and I started LumenWorks to bring that same standard to homes across Durham and the Triangle.</p>
         <p>LumenWorks is family-run. Every job follows a written checklist, every clean ends with before and after photos, and you deal with the owner directly, not a call center. If something isn't right, text me and we'll make it right.</p>
         <p class="sig">Errol<span>Owner, LumenWorks</span></p>
@@ -317,12 +320,14 @@ const FAQ = [
 
   /* work */
   .work { background: var(--stone); }
-  .ba-grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .ba-grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
 
   /* how */
   .how { border-top: 1px solid var(--line); }
   .steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
   .num { display: block; font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: var(--brass); margin-bottom: .9rem; }
+  .how-cta { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .how-cta span { color: var(--muted); }
   .steps h3 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin-bottom: .5rem; }
   .steps p { color: var(--muted); margin: 0; }
 
@@ -363,7 +368,6 @@ const FAQ = [
 
   /* quote */
   .quote { background: var(--green); color: #E3EBE5; text-align: center; position: relative; overflow: hidden; }
-  .quote::before { content: ''; position: absolute; inset: 0; background: var(--amber); opacity: .16; clip-path: polygon(0% 100%, 0% 70%, 100% 10%, 100% 30%); }
   .quote-in { position: relative; max-width: 760px; }
   .quote h2 { color: #fff; }
   .quote .cta-row { justify-content: center; }

@@ -19,7 +19,7 @@ Netlify reads `netlify.toml` (build `npm run build`, publish `dist`).
 ## Adding before/after photos
 1. Put the files in `src/assets/photos/` (JPG or PNG, any size; Astro resizes them).
 2. Import them in `src/data/photos.ts` and add `{ before, after, caption }` entries to `BEFORE_AFTER`.
-   Placeholders disappear once the array has entries. Keep captions about the job, not the city.
+   The "Recent work" section appears once the array has entries. Keep captions about the job, not the city.
 3. Optional: set `HERO_PHOTO`, `HOMES_PHOTO`, `RENTALS_PHOTO` to replace the green brand panels.
 
 ## Promo

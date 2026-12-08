@@ -66,7 +66,6 @@ export const EXTRAS = [
   { name: 'Interior windows', price: '$8 each' },
   { name: 'Blinds, detailed', price: '$8 per set' },
   { name: 'Wall spot-washing', price: '$15 per room' },
-  { name: 'Laundry, wash, dry and fold', price: '$20 per load' },
 ];
 
 export const FEES = {

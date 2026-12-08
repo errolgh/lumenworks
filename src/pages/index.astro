@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/errol-headshot-touchup.jpg';
 import { SITE, PROMO, EXTRAS, FEES } from '../data/site';
 import { price, repeatPrice, HOMES, REPEAT_PCT, type Svc } from '../data/pricing';
-import { BEFORE_AFTER, PLACEHOLDER_PAIRS, HERO_PHOTO, HOMES_PHOTO, RENTALS_PHOTO } from '../data/photos';
+import { BEFORE_AFTER, HERO_PHOTO, HOMES_PHOTO, RENTALS_PHOTO } from '../data/photos';
 
 const promoLive = new Date() <= new Date(PROMO.ends + 'T23:59:59-05:00');
 const money = (n: number) => '$' + n.toLocaleString('en-US');
@@ -22,7 +22,7 @@ const repeat = [
   { label: 'Every 2 weeks', pct: REPEAT_PCT.biweek },
   { label: 'Every month', pct: REPEAT_PCT.month },
 ].map((r) => ({ ...r, price: repeatPrice(typ, r.pct) }));
-const pairs = BEFORE_AFTER.length ? BEFORE_AFTER : PLACEHOLDER_PAIRS.map((caption) => ({ caption, before: undefined, after: undefined }));
+const pairs = BEFORE_AFTER; // section stays hidden until real photos are added
 
 const FAQ = [
   ['Do you bring your own supplies?', 'Yes. We bring the products, cloths, mops and vacuum. If you have a product you want us to use, or one to avoid, tell us and we will follow it.'],
@@ -162,7 +162,7 @@ const FAQ = [
   </section>
 
   <!-- BEFORE / AFTER -->
-  <section id="work" class="work">
+  {pairs.length > 0 && <section id="work" class="work">
     <div class="wrap">
       <p class="eyebrow">Recent work</p>
       <h2>See the difference</h2>
@@ -171,7 +171,7 @@ const FAQ = [
         {pairs.map((p) => <BeforeAfter before={p.before} after={p.after} caption={p.caption} />)}
       </div>
     </div>
-  </section>
+  </section>}
 
   <!-- HOW IT WORKS -->
   <section id="how" class="how">

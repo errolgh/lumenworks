@@ -1,0 +1,53 @@
+---
+// Brand-art panel (deep green). Used wherever a photo will go later.
+// - photo: show a real photo instead (import it in src/data/photos.ts)
+// - words: typographic panel (big serif line + small glint) instead of the large glint
+import { Image } from 'astro:assets';
+interface Props { photo?: ImageMetadata; alt?: string; band?: boolean; words?: string; tags?: string[]; class?: string }
+const { photo, alt = '', band = false, words, tags = [], class: cls = '' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+---
+<div class:list={['panel', cls]}>
+  {photo ? (
+    <Image src={photo} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 50vw" class="panel-img" />
+  ) : words ? (
+    <div class="panel-type">
+      <svg class="mini" viewBox="-150 -150 300 300" aria-hidden="true">
+        <g transform="rotate(-38)"><path d="M -150 0 A 150 42 0 0 1 150 0" fill="none" stroke="#F31CB6" stroke-width="6" /></g>
+        <path d="M0 -125 C 8 -38 38 -8 125 0 C 38 8 8 38 0 125 C -8 38 -38 8 -125 0 C -38 -8 -8 -38 0 -125 Z" fill="#F2A33A" />
+        <g transform="rotate(-38)"><path d="M 150 0 A 150 42 0 0 1 -150 0" fill="none" stroke="#F31CB6" stroke-width="16" /></g>
+      </svg>
+      <p class="words">{words}</p>
+      {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+    </div>
+  ) : (
+    <svg class="panel-art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id={`g${uid}`} cx="58%" cy="46%" r="70%">
+          <stop offset="0" stop-color="#2E5A43" />
+          <stop offset="1" stop-color="#16291F" />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="500" fill={`url(#g${uid})`} />
+      <g transform="translate(232 230)">
+        <g transform="rotate(-38)"><path d="M -160 0 A 160 46 0 0 1 160 0" fill="none" stroke="#F31CB6" stroke-width="2.5" /></g>
+        <path d="M0 -135 C 9 -42 42 -9 135 0 C 42 9 9 42 0 135 C -9 42 -42 9 -135 0 C -42 -9 -9 -42 0 -135 Z" fill="#F2A33A" />
+        <g transform="rotate(-38)"><path d="M 160 0 A 160 46 0 0 1 -160 0" fill="none" stroke="#F31CB6" stroke-width="9" /></g>
+        <circle cx="-118" cy="-112" r="15" fill="none" stroke="#B08D57" stroke-width="3" />
+        <circle cx="-78" cy="-158" r="8" fill="none" stroke="#B08D57" stroke-width="3" />
+        <circle cx="108" cy="112" r="10" fill="none" stroke="#B08D57" stroke-width="3" />
+      </g>
+    </svg>
+  )}
+  {band && <div class="band" aria-hidden="true"></div>}
+</div>
+<style>
+  .panel { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 70% 30%, #2A4C3A, #16291F); }
+  .panel-img, .panel-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .band { position: absolute; inset: 0; background: var(--amber); mix-blend-mode: multiply; opacity: .5; clip-path: polygon(0% 100%, 0% 82%, 100% 24%, 100% 42%); }
+  .panel-type { position: absolute; inset: 22px; border: 1px solid rgba(176,141,87,.7); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.5rem, 4vw, 2.75rem); }
+  .mini { position: absolute; top: clamp(1.5rem, 4vw, 2.5rem); right: clamp(1.5rem, 4vw, 2.5rem); width: 72px; height: 72px; }
+  .words { font-family: var(--serif); color: #F4F0E8; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.08; margin: 0 0 1.25rem; max-width: 12ch; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E3C58F; border: 1px solid rgba(227,197,143,.45); padding: .35rem .65rem; }
+</style>

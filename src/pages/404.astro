@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Page not found | LumenWorks" description="This page doesn't exist.">
+  <section><div class="wrap" style="max-width:640px;text-align:center">
+    <h1>Nothing to clean here.</h1>
+    <p class="lede" style="margin-inline:auto">That page doesn't exist. Head back home or get a free quote.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+      <a class="btn btn-navy" href="/">Back to home</a>
+      <a class="btn btn-amber" href={SITE.quoteUrl}>Get a free quote</a>
+    </div>
+  </div></section>
+</Base>

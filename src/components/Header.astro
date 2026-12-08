@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/mark.png';
+import { SITE } from '../data/site';
+const p = Astro.url.pathname === '/' ? '' : '/';
+---
+<div class="util">
+  <div class="wrap util-in">
+    <span>Home cleaning in Durham and the Triangle. {SITE.hours}.</span>
+    <a href={SITE.smsHref}>Call or text {SITE.phone}</a>
+  </div>
+</div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="/" aria-label="LumenWorks home">
+      <Image src={mark} alt="" width={80} height={94} loading="eager" />
+      <span class="brand-txt"><span class="brand-name">LumenWorks</span><span class="brand-sub">Cleaning and property services</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href={`${p}#services`}>Services</a>
+      <a href={`${p}#pricing`}>Pricing</a>
+      <a href={`${p}#how`}>How it works</a>
+      <a href={`${p}#about`}>About</a>
+      <a href={`${p}#faq`}>FAQ</a>
+    </nav>
+    <a class="btn btn-amber hdr-btn" href={SITE.quoteUrl}>Get a quote</a>
+  </div>
+</header>
+
+<div class="mbar">
+  <a href={SITE.smsHref}>Text</a>
+  <a href={SITE.phoneHref}>Call</a>
+  <a class="mbar-q" href={SITE.quoteUrl}>Free quote</a>
+</div>
+
+<style>
+  .util { background: var(--navy); color: #B9C5DE; font-size: .875rem; }
+  .util-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
+  .util a { text-decoration: none; color: #fff; font-weight: 600; }
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .hdr-in { display: flex; align-items: center; gap: 2rem; padding: 1rem 0; }
+  .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .brand img { width: 36px; height: auto; }
+  .brand-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+  .brand-name { font-family: var(--serif); font-size: 1.75rem; color: var(--navy); }
+  .brand-sub { font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+  nav { display: flex; gap: 2rem; margin-left: auto; font-size: .95rem; font-weight: 500; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--amber-ink); }
+  .hdr-btn { min-height: 46px; font-size: .95rem; }
+  .mbar { display: none; }
+  @media (max-width: 960px) { nav { display: none; } .hdr-btn { margin-left: auto; } }
+  @media (max-width: 640px) {
+    .util-in span { display: none; }
+    .util-in { justify-content: center; }
+    .hdr-in { padding: .75rem 0; }
+    .brand-name { font-size: 1.5rem; }
+    .brand-sub { font-size: .68rem; }
+    .hdr-btn { display: none; }
+    .mbar { display: grid; grid-template-columns: 1fr 1fr 1.6fr; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--navy); padding-bottom: env(safe-area-inset-bottom); }
+    .mbar a { color: #fff; text-align: center; padding: 1rem .5rem; font-weight: 700; text-decoration: none; }
+    .mbar a + a { border-left: 1px solid rgba(255,255,255,.15); }
+    .mbar .mbar-q { background: var(--amber); color: var(--navy); border-left: 0; }
+    :global(body) { padding-bottom: 56px; }
+  }
+</style>

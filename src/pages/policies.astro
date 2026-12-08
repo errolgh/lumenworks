@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, FEES } from '../data/site';
+const money = (n: number) => '$' + n;
+---
+<Base title="Booking and Cancellation Policy | LumenWorks" description="How LumenWorks bookings, deposits, cancellations, lockouts and payments work.">
+  <section class="pol">
+    <div class="wrap pol-in">
+      <p class="eyebrow">Policies</p>
+      <h1>Booking and cancellation policy</h1>
+      <p class="lede">The short version: book 48 hours ahead, give us 24 hours if plans change, and pay after you see your photos.</p>
+
+      <h2>Booking</h2>
+      <ul>
+        <li>New customers please book at least 48 hours ahead. If you need a sooner date and we have an opening, there is a {money(FEES.rushFee)} rush fee.</li>
+        <li>A {money(FEES.deposit)} deposit holds your date. It comes off your total.</li>
+        <li>Your price is based on the details and photos you send. If the home is in heavier condition than shown, we text you a revised price before starting, and you decide.</li>
+        <li>Estimates are good for 14 days.</li>
+      </ul>
+
+      <h2>Cancelling or rescheduling</h2>
+      <ul>
+        <li><strong>24 hours or more before your appointment:</strong> your deposit moves to the new date or is refunded.</li>
+        <li><strong>Less than 24 hours before:</strong> the deposit is kept.</li>
+        <li><strong>If we cancel:</strong> you get a full refund or a new date, your choice.</li>
+      </ul>
+
+      <h2>Getting in</h2>
+      <ul>
+        <li>You don't need to be home. We can use a lockbox, door code or key. Send codes by text the day before, not on any form.</li>
+        <li>If we can't get in within 20 minutes of arriving, or the home isn't ready to clean, it counts as a lockout and the deposit is kept.</li>
+        <li>We never force entry.</li>
+      </ul>
+
+      <h2>Payment</h2>
+      <ul>
+        <li>No money changes hands on site. When the clean is done, we send your before and after photos and a secure invoice for the balance, payable by card or bank.</li>
+        <li>Repeat-visit discounts apply after a full-price first clean.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p>Call or text <a href={SITE.phoneHref}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .pol-in { max-width: 760px; }
+  .pol h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  .pol h2 { font-size: 1.8rem; margin-top: 2.5rem; }
+  .pol ul { padding-left: 1.2rem; display: grid; gap: .6rem; }
+  .pol li::marker { color: var(--amber); }
+</style>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import lockup from '../assets/lockup-for-dark-bg.png';
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <Image src={lockup} alt="LumenWorks Cleaning and Property Services" width={300} />
+      <p class="ftr-note">Home cleaning for Durham and the Triangle. {SITE.hours}.</p>
+    </div>
+    <div>
+      <h2 class="ftr-h">Contact</h2>
+      <ul>
+        <li><a href={SITE.phoneHref}>Call {SITE.phone}</a></li>
+        <li><a href={SITE.smsHref}>Text {SITE.phone}</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={SITE.quoteUrl}>Get a free quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ftr-h">Service area</h2>
+      <ul>{SITE.areas.map((a) => <li>{a}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="ftr-h">More</h2>
+      <ul>
+        <li><a href="/policies/">Booking and cancellation policy</a></li>
+        <li><a href={SITE.facebook} rel="noopener">Facebook</a></li>
+        <li><a href={SITE.nextdoor} rel="noopener">Nextdoor</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr-base">© {year} LumenWorks. All rights reserved.</div>
+</footer>
+
+<style>
+  .ftr { background: var(--navy); color: #D5DBE6; padding: 4rem 0 2rem; }
+  .ftr-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .ftr-grid img { width: 260px; margin-bottom: 1.25rem; }
+  .ftr-note { color: #A9B3C4; max-width: 22rem; }
+  .ftr-h { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  a { text-decoration: none; }
+  a:hover { color: var(--amber); }
+  .ftr-base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #8D98AB; }
+  @media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr-grid > div:first-child { grid-column: 1 / -1; } }
+</style>

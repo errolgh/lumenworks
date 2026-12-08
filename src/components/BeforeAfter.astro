@@ -1,0 +1,56 @@
+---
+// Before/after comparison slider. With no photos it shows a styled placeholder.
+import { getImage } from 'astro:assets';
+interface Props { before?: ImageMetadata; after?: ImageMetadata; caption: string }
+const { before, after, caption } = Astro.props;
+const b = before ? await getImage({ src: before, width: 1200, format: 'webp' }) : null;
+const a = after ? await getImage({ src: after, width: 1200, format: 'webp' }) : null;
+---
+<figure class="ba">
+  <div class="ba-frame" style="--pos: 50%">
+    <div class="ba-layer ba-before">
+      {b ? <img src={b.src} alt={`Before: ${caption}`} loading="lazy" /> : <div class="ph ph-before"><span>Photo soon</span></div>}
+    </div>
+    <div class="ba-layer ba-after">
+      {a ? <img src={a.src} alt={`After: ${caption}`} loading="lazy" /> : <div class="ph ph-after"><span>Photo soon</span></div>}
+    </div>
+    <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+    <div class="ba-handle" aria-hidden="true"><span></span></div>
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label={`Compare before and after: ${caption}`} />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('.ba-range').forEach((r) => {
+    const f = r.closest<HTMLElement>('.ba-frame')!;
+    const set = () => f.style.setProperty('--pos', r.value + '%');
+    r.addEventListener('input', set);
+    set();
+  });
+</script>
+
+<style>
+  .ba { margin: 0; }
+  .ba-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--stone, #ECEAE4); user-select: none; }
+  .ba-layer { position: absolute; inset: 0; }
+  .ba-layer img { width: 100%; height: 100%; object-fit: cover; }
+  .ba-after { clip-path: inset(0 0 0 var(--pos)); }
+  .ph { position: relative; width: 100%; height: 100%; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+  .ph span { position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+  .ph-before span { left: 25%; }
+  .ph-after span { left: 75%; }
+  .ph-before { background: repeating-linear-gradient(135deg, #8C877C 0 14px, #958F83 14px 28px); color: #F3F0EA; }
+  .ph-after { background: linear-gradient(160deg, #FBFAF6, #EDEAE2); color: var(--muted); }
+  .tag { position: absolute; top: 14px; padding: .3rem .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(27,42,65,.85); color: #fff; pointer-events: none; }
+  .tag-b { left: 14px; }
+  .tag-a { right: 14px; background: var(--amber); color: var(--graphite); }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .ba-handle span { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); background: #fff; border: 2px solid var(--navy); }
+  .ba-handle span::before, .ba-handle span::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; border: 6px solid transparent; transform: translateY(-50%); }
+  .ba-handle span::before { left: 6px; border-right-color: var(--navy); }
+  .ba-handle span::after { right: 6px; border-left-color: var(--navy); }
+  .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .ba-range:focus-visible + * , .ba-frame:has(.ba-range:focus-visible) { outline: 3px solid var(--fuchsia); outline-offset: 3px; }
+  figcaption { margin-top: .75rem; font-size: .95rem; color: var(--muted); }
+</style>

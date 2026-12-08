@@ -5,7 +5,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import { Image } from 'astro:assets';
 import headshot from '../assets/errol-headshot-touchup.jpg';
 import { SITE, PROMO, EXTRAS, FEES } from '../data/site';
-import { price, repeatPrice, HOMES, REPEAT_PCT, type Svc } from '../data/pricing';
+import { price, HOMES, REPEAT_PCT, type Svc } from '../data/pricing';
 import { BEFORE_AFTER, HERO_PHOTO, HOMES_PHOTO, RENTALS_PHOTO } from '../data/photos';
 
 const promoLive = new Date() <= new Date(PROMO.ends + 'T23:59:59-05:00');
@@ -16,12 +16,11 @@ const ROWS: { svc: Svc; name: string; note: string }[] = [
   { svc: 'move', name: 'Move-in or move-out', note: 'Empty home, inside appliances and cabinets' },
   { svc: 'turn', name: 'Rental turnover', note: 'For landlords, property managers and hosts' },
 ];
-const typ = HOMES[2].home; // 3 bed, 2 bath
 const repeat = [
   { label: 'Every week', pct: REPEAT_PCT.week },
   { label: 'Every 2 weeks', pct: REPEAT_PCT.biweek },
   { label: 'Every month', pct: REPEAT_PCT.month },
-].map((r) => ({ ...r, price: repeatPrice(typ, r.pct) }));
+];
 const pairs = BEFORE_AFTER; // section stays hidden until real photos are added
 
 const FAQ = [
@@ -118,45 +117,39 @@ const FAQ = [
       <aside class="price-side">
         <p class="eyebrow">Pricing</p>
         <h2>Clear prices, set before we start</h2>
-        <p class="muted">Your price comes from your home's rooms, size and condition, not a stopwatch. These are typical prices for homes in normal condition. The quote form gives you your exact total.</p>
+        <p class="muted">Every home is different, so your price comes from its rooms, size and condition, not a stopwatch. The quote form gives you your exact total in about a minute.</p>
         {promoLive && (
           <p class="side-box" data-until={PROMO.ends}><strong>{money(PROMO.amount)} off your first clean</strong><span>New customers, on cleans of {money(PROMO.minimum)} or more booked by {PROMO.endsLabel}. Not valid on rental turnovers.</span></p>
         )}
         <div class="side-box">
           <strong>Repeat visits, after a full-price first clean</strong>
           <table class="mini">
-            <caption class="sr-only">Repeat visit prices for a typical 3 bed, 2 bath home</caption>
+            <caption class="sr-only">Repeat visit discounts</caption>
             <tbody>
-              {repeat.map((r) => <tr><th scope="row">{r.label}</th><td>{r.pct}% off</td><td>{money(r.price)}</td></tr>)}
+              {repeat.map((r) => <tr><th scope="row">{r.label}</th><td>{r.pct}% off</td></tr>)}
             </tbody>
           </table>
-          <span>Shown for a typical 3 bed, 2 bath home.</span>
         </div>
       </aside>
 
       <div class="price-main">
-        <div class="table-scroll">
-          <table class="ptable">
-            <caption class="sr-only">Typical prices by service and home size</caption>
-            <thead>
-              <tr><th scope="col">Service</th>{HOMES.map((h) => <th scope="col">{h.label}</th>)}</tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r) => (
-                <tr>
-                  <th scope="row">{r.name}<span>{r.note}</span></th>
-                  {HOMES.map((h) => <td data-label={h.label}>{money(price(r.svc, h.home))}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="fine">Heavier buildup, pets with heavy shedding, larger square footage and extra half baths or stairs change the price. If a home is in heavier shape than the photos showed, we text you a revised price before starting. {money(FEES.minimum)} minimum. Chapel Hill, Morrisville and Cary add {money(FEES.areaFee)}.</p>
+        <ul class="from-grid">
+          {ROWS.map((r) => (
+            <li>
+              <h3>{r.name}</h3>
+              <p>{r.note}</p>
+              <span class="from"><small>from</small> {money(price(r.svc, HOMES[0].home))}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="fine">Starting prices are for a small home in normal condition. Size, condition, pets and add-ons change the total. If a home is in heavier shape than the photos showed, we text you a revised price before starting. Chapel Hill, Morrisville and Cary add a small travel fee.</p>
+        <a class="btn btn-amber" href={SITE.quoteUrl}>Get my exact price</a>
 
         <h3 class="extras-h">Add-ons</h3>
         <ul class="extras">
-          {EXTRAS.map((x) => <li><span>{x.name}{x.note && <small>{x.note}</small>}</span><b>{x.price}</b></li>)}
+          {EXTRAS.map((x) => <li>{x.name}</li>)}
         </ul>
+        <p class="fine">Inside the fridge, oven and cabinets are included in move-outs and turnovers. Hand-wiped baseboards are included in deep cleans too.</p>
       </div>
     </div>
   </section>
@@ -309,31 +302,18 @@ const FAQ = [
   .mini { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .98rem; }
   .mini th { text-align: left; font-weight: 500; padding: .3rem 0; }
   .mini td { text-align: right; padding: .3rem 0 .3rem 1rem; color: var(--muted); }
-  .mini td:last-child { font-family: var(--serif); font-size: 1.2rem; color: var(--navy); }
-  .table-scroll { overflow-x: auto; }
-  .ptable { width: 100%; min-width: 620px; border-collapse: collapse; }
-  .ptable thead tr { border-bottom: 1px solid var(--navy); }
-  .ptable thead th { padding: .9rem .75rem; font-size: .875rem; font-weight: 600; text-align: right; white-space: nowrap; }
-  .ptable thead th:first-child { text-align: left; padding-left: 0; }
-  .ptable tbody tr { border-bottom: 1px solid var(--line); }
-  .ptable tbody th { text-align: left; font-weight: 600; padding: 1.25rem 0; }
-  .ptable tbody th span { display: block; font-weight: 400; font-size: .875rem; color: var(--muted); }
-  .ptable td { text-align: right; padding: 1.25rem .75rem; font-family: var(--serif); font-size: 1.5rem; }
-  .ptable td:last-child, .ptable thead th:last-child { padding-right: 0; }
-  @media (max-width: 640px) {
-    .ptable, .ptable tbody, .ptable tr, .ptable th, .ptable td { display: block; min-width: 0; }
-    .ptable thead { display: none; }
-    .ptable tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem 0; column-gap: 1rem; }
-    .ptable tbody th { grid-column: 1 / -1; padding: 0 0 .5rem; }
-    .ptable td { text-align: left; padding: .5rem 0 0; font-size: 1.35rem; }
-    .ptable td::before { content: attr(data-label); display: block; font-family: var(--sans); font-size: .8rem; color: var(--muted); }
-  }
-  .fine { font-size: .92rem; color: var(--muted); margin-top: 1.25rem; }
+  .from-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 560px) { .from-grid { grid-template-columns: 1fr; } }
+  .from-grid li { background: var(--paper); padding: 1.6rem 1.5rem; display: flex; flex-direction: column; }
+  .from-grid h3 { font-family: var(--sans); font-size: 1.1rem; font-weight: 600; margin: 0 0 .3rem; }
+  .from-grid p { color: var(--muted); font-size: .92rem; margin: 0 0 1.25rem; flex: 1; }
+  .from { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+  .from small { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-right: .2rem; }
+  .fine { font-size: .92rem; color: var(--muted); margin: 1.25rem 0 1.5rem; }
   .extras-h { font-size: 1.6rem; margin-top: 2.5rem; }
-  .extras { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 2.5rem; }
-  .extras li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .extras small { display: block; color: var(--muted); font-size: .8rem; }
-  .extras b { font-weight: 600; white-space: nowrap; }
+  .extras { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: 2rem; }
+  .extras li { padding: .7rem 0 .7rem 1.5rem; border-bottom: 1px solid var(--line); position: relative; }
+  .extras li::before { content: '✦'; position: absolute; left: 0; color: var(--amber); }
 
   /* work */
   .work { background: var(--stone); }

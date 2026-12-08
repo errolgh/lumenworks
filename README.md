@@ -12,7 +12,7 @@ Netlify reads `netlify.toml` (build `npm run build`, publish `dist`).
 
 ## Where things live
 - `src/data/site.ts`: phone, email, quote link, socials, service area, promo dates, add-on prices, fees.
-- `src/data/pricing.ts`: the pricing calculator formula. The price table and "from" prices are computed from it.
+- `src/data/pricing.ts`: the pricing calculator formula. The "from" prices are computed from it (smallest home, normal condition).
   **Keep in sync:** if prices change in the calculator, Tally form or lead auto-quote script, change them here too.
 - `src/data/photos.ts`: before/after pairs and optional hero/service photos.
 

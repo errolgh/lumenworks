@@ -18,7 +18,11 @@ const updated = 'December 11, 2026';
         <li><strong>Payments.</strong> Deposits and invoices are paid through Stripe. Stripe handles your card or bank details. We see your name, the amount and whether the payment went through, but we never see or store your full card number.</li>
         <li><strong>Calls, texts and email.</strong> If you contact us, we keep the messages and your phone number or email so we can reply and keep a record of your job.</li>
         <li><strong>Job photos.</strong> We take before and after photos of the areas we clean and send them to you.</li>
-        <li><strong>This website.</strong> The site does not use advertising cookies or tracking pixels. Our web host keeps standard server logs (such as IP address and browser type) for security and to keep the site running.</li>
+        {SITE.metaPixelId ? (
+          <li><strong>This website.</strong> We use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It uses cookies to record which pages you visit here and whether you tap to get a quote, call or text us. Meta uses this to show our ads to people who have visited the site and to tell us which ads work. We don't send Meta your name, phone number or form answers from this site. You can turn off ads based on site visits in your Facebook or Instagram ad settings, or block third-party cookies in your browser. Our web host also keeps standard server logs (such as IP address and browser type) for security.</li>
+        ) : (
+          <li><strong>This website.</strong> The site does not use advertising cookies or tracking pixels. Our web host keeps standard server logs (such as IP address and browser type) for security and to keep the site running.</li>
+        )}
       </ul>
 
       <h2>How we use it</h2>
@@ -33,7 +37,7 @@ const updated = 'December 11, 2026';
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Our cleaners.</strong> The person cleaning your home gets the address, access instructions and job details they need for that visit.</li>
-        <li><strong>Service providers that run our business.</strong> Tally (our quote and booking forms), Google (email, calendar and job records), Stripe (payments), Meta (if you used a Facebook or Instagram lead form), our phone carrier, and Netlify (website hosting). They handle your information on our behalf under their own privacy terms.</li>
+        <li><strong>Service providers that run our business.</strong> Tally (our quote and booking forms), Google (email, calendar and job records), Stripe (payments), Meta (if you used a Facebook or Instagram lead form{SITE.metaPixelId ? ', and the Meta Pixel described above' : ''}), our phone carrier, and Netlify (website hosting). They handle your information on our behalf under their own privacy terms.</li>
         <li><strong>When the law requires it,</strong> or to protect our crew, our customers or our business.</li>
       </ul>
 

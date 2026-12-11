@@ -1,0 +1,28 @@
+---
+// Meta Pixel for Facebook/Instagram retargeting and ad measurement.
+// Renders nothing until SITE.metaPixelId is set.
+// Events: PageView on every page, Lead on quote-form clicks, Contact on call/text/email clicks.
+import { SITE } from '../data/site';
+const id = SITE.metaPixelId;
+---
+{id && (
+  <>
+    <script is:inline define:vars={{ id, quote: SITE.quoteUrl }}>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', id);
+      fbq('track', 'PageView');
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        if (h.indexOf(quote) === 0) fbq('track', 'Lead', { content_name: 'Quote form' });
+        else if (/^(tel|sms|mailto):/.test(h)) fbq('track', 'Contact', { content_name: h.split(':')[0] });
+      });
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1`} /></noscript>
+  </>
+)}

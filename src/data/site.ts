@@ -16,6 +16,8 @@ export const SITE = {
   nextdoor: 'https://nextdoor.com/page/lumenworks-durham-nc/',
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
   hours: 'Evenings and weekends',
+  // Meta Pixel ID from Events Manager (a number). Empty = no Pixel on the site.
+  metaPixelId: '',
 };
 
 export const PROMO = {

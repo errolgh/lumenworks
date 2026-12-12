@@ -17,7 +17,7 @@ export const SITE = {
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
   hours: 'Evenings and weekends',
   // Meta Pixel ID from Events Manager (a number). Empty = no Pixel on the site.
-  metaPixelId: '',
+  metaPixelId: '1686216886296345',
 };
 
 export const PROMO = {

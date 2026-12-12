@@ -25,8 +25,34 @@ const a = after ? await getImage({ src: after, width: 1200, format: 'webp' }) : 
   document.querySelectorAll<HTMLInputElement>('.ba-range').forEach((r) => {
     const f = r.closest<HTMLElement>('.ba-frame')!;
     const set = () => f.style.setProperty('--pos', r.value + '%');
-    r.addEventListener('input', set);
+    r.addEventListener('input', () => { touched = true; set(); });
+    let touched = false;
     set();
+
+    // One gentle nudge the first time the slider scrolls into view, so people see it moves.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const frames = Array.from(document.querySelectorAll('.ba-frame'));
+    const delay = frames.indexOf(f) * 180 + 350;
+    const keys = [[0, 50], [0.35, 36], [0.75, 62], [1, 50]];
+    const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
+    const nudge = () => {
+      const dur = 1600; let start = 0;
+      const step = (now: number) => {
+        if (touched) return;
+        if (!start) start = now;
+        const t = Math.min((now - start) / dur, 1);
+        let k = 1; while (k < keys.length - 1 && t > keys[k][0]) k++;
+        const [t0, v0] = keys[k - 1], [t1, v1] = keys[k];
+        const v = v0 + (v1 - v0) * ease((t - t0) / (t1 - t0));
+        f.style.setProperty('--pos', v.toFixed(2) + '%');
+        if (t < 1) requestAnimationFrame(step); else { r.value = '50'; set(); }
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched) nudge(); }, delay); }
+    }, { threshold: 0.6 });
+    io.observe(f);
   });
 </script>
 

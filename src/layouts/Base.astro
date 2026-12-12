@@ -55,6 +55,24 @@ const ld = {
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
+    <script is:inline>
+      // Subtle reveal: fade/slide content in as it scrolls into view. Skipped for reduced-motion users.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('motion');
+        const sel = 'main section .wrap > *:not(script):not(style):not(.ba-grid):not(.steps):not(.from-grid), main .ba-grid > *, main .steps > *, main .from-grid > *';
+        const els = [...new Set(document.querySelectorAll(sel))];
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach((el) => {
+          const sibs = [...el.parentElement.children].filter((c) => els.includes(c));
+          const i = Math.min(sibs.indexOf(el), 4);
+          el.style.setProperty('--rv-d', i * 90 + 'ms');
+          el.classList.add('rv');
+          io.observe(el);
+        });
+      }
+    </script>
     <Footer />
   </body>
 </html>

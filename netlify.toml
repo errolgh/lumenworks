@@ -15,3 +15,8 @@
   to = "https://getlumenworks.com/:splat"
   status = 301
   force = true
+
+[[headers]]
+  for = "/ads/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

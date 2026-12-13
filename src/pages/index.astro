@@ -26,8 +26,8 @@ const FAQ = [
   ['Do you bring your own supplies?', 'Yes. We bring products, cloths, mops and a vacuum. If you want us to use or avoid a certain product, just tell us.'],
   ['Do I need to be home?', 'No. We can use a lockbox, a door code or a key you leave out. Send codes by text the day before, not on the form. We text when we get there and when we leave.'],
   ['How much notice do you need?', `Please book at least 48 hours ahead. If you need us sooner and we have an opening, there is a ${money(FEES.rushFee)} rush fee.`],
-  ['How do I pay?', `A ${money(FEES.deposit)} deposit holds your date and comes off your total. The balance is due after the clean, once you have your photos, through a secure invoice you can pay by card or bank.`],
-  ['What if I need to cancel or reschedule?', 'Give us at least 24 hours and your deposit moves to the new date or is refunded. With less notice, or if we cannot get in, the deposit is kept to cover the cleaner\'s time.'],
+  ['How do I pay?', `A ${money(FEES.reservationFee)} reservation fee holds your date, and it is applied toward your cleaning, so it comes off your total. The balance is due after the clean, once you have your photos, through a secure invoice you can pay by card or bank.`],
+  ['What if I need to cancel or reschedule?', 'Give us at least 24 hours and your reservation fee moves to the new date or is refunded. With less notice, or if we cannot get in, the reservation fee is kept to cover the cleaner\'s time.'],
   ['Do you clean homes with pets?', 'Yes. Mention them on the quote form. Heavy shedding takes a bit longer.'],
   ['Why is a first clean full price?', 'The first visit takes longer because we are catching up on everything. Repeat visits go faster, so they cost less.'],
   ['Do you charge extra outside Durham?', `Durham and RTP have no travel fee. Chapel Hill, Morrisville and Cary add ${money(FEES.areaFee)}.`],
@@ -166,7 +166,7 @@ const FAQ = [
       <h2>How booking works</h2>
       <ol class="steps">
         <li><span class="num">1</span><h3>Get your price</h3><p>Fill out the quote form, or call or text. The estimate comes by email, usually within a few minutes.</p></li>
-        <li><span class="num">2</span><h3>Hold your date</h3><p>A {money(FEES.deposit)} deposit holds your spot. It comes off the total. Then tell us how to get in.</p></li>
+        <li><span class="num">2</span><h3>Hold your date</h3><p>A {money(FEES.reservationFee)} reservation fee holds your spot and is applied toward your cleaning. Then tell us how to get in.</p></li>
         <li><span class="num">3</span><h3>We clean</h3><p>We follow a written checklist for your home and text you when we get there and when we leave.</p></li>
         <li><span class="num">4</span><h3>You see it, then pay</h3><p>We send the photos, then an invoice for the rest. Pay by card or bank.</p></li>
       </ol>

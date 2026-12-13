@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE, FEES } from '../data/site';
 const money = (n: number) => '$' + n;
 ---
-<Base title="Booking and Cancellation Policy | LumenWorks" description="How LumenWorks bookings, deposits, cancellations, lockouts and payments work.">
+<Base title="Booking and Cancellation Policy | LumenWorks" description="How LumenWorks bookings, reservation fees, cancellations, lockouts and payments work.">
   <section class="pol">
     <div class="wrap pol-in">
       <p class="eyebrow">Policies</p>
@@ -13,22 +13,22 @@ const money = (n: number) => '$' + n;
       <h2>Booking</h2>
       <ul>
         <li>New customers please book at least 48 hours ahead. If you need a sooner date and we have an opening, there is a {money(FEES.rushFee)} rush fee.</li>
-        <li>A {money(FEES.deposit)} deposit holds your date. It comes off your total.</li>
+        <li>A {money(FEES.reservationFee)} reservation fee holds your date. It is not an extra charge: it is applied toward your cleaning and comes off your total.</li>
         <li>Your price is based on the details and photos you send. If the home is in heavier condition than shown, we text you a revised price before starting, and you decide.</li>
         <li>Estimates are good for 14 days.</li>
       </ul>
 
       <h2>Cancelling or rescheduling</h2>
       <ul>
-        <li><strong>24 hours or more before your appointment:</strong> your deposit moves to the new date or is refunded.</li>
-        <li><strong>Less than 24 hours before:</strong> the deposit is kept.</li>
+        <li><strong>24 hours or more before your appointment:</strong> your reservation fee moves to the new date or is refunded.</li>
+        <li><strong>Less than 24 hours before:</strong> the reservation fee is kept to cover the cleaner's time.</li>
         <li><strong>If we cancel:</strong> you get a full refund or a new date, your choice.</li>
       </ul>
 
       <h2>Getting in</h2>
       <ul>
         <li>You don't need to be home. We can use a lockbox, door code or key. Send codes by text the day before, not on any form.</li>
-        <li>If we can't get in within 20 minutes of arriving, or the home isn't ready to clean, it counts as a lockout and the deposit is kept.</li>
+        <li>If we can't get in within 20 minutes of arriving, or the home isn't ready to clean, it counts as a lockout and the reservation fee is kept.</li>
         <li>We never force entry.</li>
       </ul>
 

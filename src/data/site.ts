@@ -38,7 +38,7 @@ export const SERVICES: { id: string; name: string; blurb: string; svc: Svc; incl
   {
     id: 'move',
     name: 'Move-in and move-out',
-    blurb: 'An empty home cleaned for the walkthrough, the new keys, or the deposit check. Inside the fridge, oven and cabinets is included.',
+    blurb: 'An empty home cleaned for the walkthrough, the new keys, or the security deposit check. Inside the fridge, oven and cabinets is included.',
     svc: 'move',
     includes: ['Everything in a deep clean', 'Inside fridge, oven and cabinets', 'Closets, shelves and drawers', 'Before and after photos for your records'],
   },
@@ -73,6 +73,6 @@ export const EXTRAS = [
 export const FEES = {
   areaFee: 20, // Chapel Hill, Morrisville, Cary
   rushFee: 35, // under 48 hours notice
-  deposit: 50,
+  reservationFee: 50, // applied toward the cleaning
   minimum: 150,
 };

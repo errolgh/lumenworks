@@ -1,0 +1,31 @@
+---
+// Monstera leaf from the hiring image. Decorative only: colour and position come from the parent.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const ys = [40, 66, 92, 118, 142];
+const rad = (d: number) => (d * Math.PI) / 180;
+const slits: string[] = [];
+const holes: { x: number; y: number }[] = [];
+for (const side of [-1, 1]) {
+  ys.forEach((y, k) => {
+    const ex = 100 + side * 124, ey = y - Math.tan(rad(28 - k * 3)) * 114, x = 100 + side * 11;
+    slits.push(`${x},${y - 2} ${x},${y + 2} ${ex},${ey + 6.4} ${ex},${ey - 6.4}`);
+    if (k < ys.length - 1) holes.push({ x: 100 + side * 30, y: (y + ys[k + 1]) / 2 - Math.tan(rad(28 - k * 3)) * 20 });
+  });
+}
+const outline = Array.from({ length: 90 }, (_, i) => {
+  const t = (2 * Math.PI * i) / 90;
+  return `${(100 + Math.sin(t) * 92 * (1 - 0.15 * Math.cos(t))).toFixed(1)},${(100 - Math.cos(t) * 88).toFixed(1)}`;
+}).join(' ');
+---
+<svg class={cls} viewBox="0 0 200 200" aria-hidden="true">
+  <mask id={`m${uid}`}>
+    <polygon points={outline} fill="#fff" />
+    <polygon points="100,172 88,190 112,190" fill="#000" />
+    {slits.map((s) => <polygon points={s} fill="#000" />)}
+    {holes.map((h) => <ellipse cx={h.x} cy={h.y} rx="5.6" ry="3.2" fill="#000" />)}
+  </mask>
+  <rect width="200" height="200" fill="currentColor" mask={`url(#m${uid})`} />
+  <line x1="100" y1="170" x2="100" y2="200" stroke="currentColor" stroke-width="4" />
+</svg>

@@ -2,11 +2,13 @@
 import { Image } from 'astro:assets';
 import mark from '../assets/mark.png';
 import { SITE } from '../data/site';
+interface Props { careers?: boolean }
+const { careers = false } = Astro.props;
 const p = Astro.url.pathname === '/' ? '' : '/';
 ---
 <div class="util">
   <div class="wrap util-in">
-    <span>Home cleaning in Durham and the Triangle. {SITE.hours}.</span>
+    <span>{careers ? 'Now hiring house cleaners in Durham and the Triangle.' : `Home cleaning in Durham and the Triangle. ${SITE.hours}.`}</span>
     <a href={SITE.smsHref}>Call or text {SITE.phone}</a>
   </div>
 </div>
@@ -23,14 +25,14 @@ const p = Astro.url.pathname === '/' ? '' : '/';
       <a href={`${p}#about`}>About</a>
       <a href={`${p}#faq`}>FAQ</a>
     </nav>
-    <a class="btn btn-amber hdr-btn" href={SITE.quoteUrl}>Get a quote</a>
+    <a class="btn btn-amber hdr-btn" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? 'Apply now' : 'Get a quote'}</a>
   </div>
 </header>
 
 <div class="mbar">
   <a href={SITE.smsHref}>Text</a>
   <a href={SITE.phoneHref}>Call</a>
-  <a class="mbar-q" href={SITE.quoteUrl}>Free quote</a>
+  <a class="mbar-q" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? 'Apply now' : 'Free quote'}</a>
 </div>
 
 <style>

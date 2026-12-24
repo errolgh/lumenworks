@@ -16,6 +16,7 @@ export const SITE = {
   nextdoor: 'https://nextdoor.com/page/lumenworks-durham-nc/',
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
   hours: 'Evenings and weekends',
+  hoursEs: 'Tardes y fines de semana',
   // Meta Pixel ID from Events Manager (a number). Empty = no Pixel on the site.
   metaPixelId: '1686216886296345',
 };
@@ -24,6 +25,7 @@ export const PROMO = {
   amount: 50,
   minimum: 200,
   endsLabel: 'January 31',
+  endsLabelEs: '31 de enero',
   ends: '2027-01-31', // promo banner hides itself after this date (at build time)
 };
 
@@ -59,15 +61,15 @@ export const SERVICES: { id: string; name: string; blurb: string; svc: Svc; incl
 ];
 
 export const EXTRAS = [
-  { name: 'Inside fridge', price: '$35', note: 'Included in move-outs and turnovers' },
-  { name: 'Inside oven', price: '$40', note: 'Included in move-outs and turnovers' },
-  { name: 'Inside kitchen cabinets', price: '$50', note: 'Included in move-outs and turnovers' },
-  { name: 'Baseboards, hand-wiped', price: '$40', note: 'Included in deep cleans, move-outs and turnovers' },
-  { name: 'Garage sweep', price: '$40' },
-  { name: 'Patio or balcony', price: '$25' },
-  { name: 'Interior windows', price: '$8 each' },
-  { name: 'Blinds, detailed', price: '$8 per set' },
-  { name: 'Wall spot-washing', price: '$15 per room' },
+  { name: 'Inside fridge', es: 'Interior del refrigerador', price: '$35', note: 'Included in move-outs and turnovers' },
+  { name: 'Inside oven', es: 'Interior del horno', price: '$40', note: 'Included in move-outs and turnovers' },
+  { name: 'Inside kitchen cabinets', es: 'Interior de los gabinetes de cocina', price: '$50', note: 'Included in move-outs and turnovers' },
+  { name: 'Baseboards, hand-wiped', es: 'Zócalos limpiados a mano', price: '$40', note: 'Included in deep cleans, move-outs and turnovers' },
+  { name: 'Garage sweep', es: 'Barrido del garaje', price: '$40' },
+  { name: 'Patio or balcony', es: 'Patio o balcón', price: '$25' },
+  { name: 'Interior windows', es: 'Ventanas por dentro', price: '$8 each' },
+  { name: 'Blinds, detailed', es: 'Persianas a detalle', price: '$8 per set' },
+  { name: 'Wall spot-washing', es: 'Manchas en las paredes', price: '$15 per room' },
 ];
 
 export const FEES = {

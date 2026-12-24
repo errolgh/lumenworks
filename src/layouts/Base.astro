@@ -6,13 +6,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MetaPixel from '../components/MetaPixel.astro';
 import { SITE } from '../data/site';
+import { tr, type Lang } from '../data/i18n';
 import ogImage from '../assets/cover-facebook-1640x624-navy.png';
 import { getImage } from 'astro:assets';
 
 // careers: hiring pages. Swaps the customer buttons for Apply and leaves the ad pixel off,
 // so job seekers don't end up in the customer retargeting audience.
-interface Props { title: string; description: string; schema?: boolean; careers?: boolean }
-const { title, description, schema = false, careers = false } = Astro.props;
+interface Props { title: string; description: string; schema?: boolean; careers?: boolean; lang?: Lang }
+const { title, description, schema = false, careers = false, lang = 'en' } = Astro.props;
+const L = tr(lang);
+// The same page in each language, for the switch and for Google.
+const enPath = Astro.url.pathname.replace(/^\/es(?=\/)/, '');
+const alt = { en: new URL(enPath, SITE.url).href, es: new URL('/es' + enPath, SITE.url).href };
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const og = await getImage({ src: ogImage, format: 'png', width: 1200 });
 const ld = {
@@ -32,18 +37,22 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alt.en} />
+    <link rel="alternate" hreflang="es" href={alt.es} />
+    <link rel="alternate" hreflang="x-default" href={alt.en} />
     <meta name="theme-color" content="#1B2A41" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={L('en_US', 'es_US')} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -54,8 +63,8 @@ const ld = {
     {!careers && <MetaPixel />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header careers={careers} />
+    <a class="skip" href="#main">{L('Skip to content', 'Ir al contenido')}</a>
+    <Header careers={careers} lang={lang} enPath={enPath} />
     <main id="main"><slot /></main>
     <script is:inline>
       // Subtle reveal: fade/slide content in as it scrolls into view. Skipped for reduced-motion users.
@@ -75,6 +84,6 @@ const ld = {
         });
       }
     </script>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

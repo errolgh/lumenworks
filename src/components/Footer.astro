@@ -2,39 +2,43 @@
 import { Image } from 'astro:assets';
 import lockup from '../assets/lockup-for-dark-bg.png';
 import { SITE } from '../data/site';
+import { tr, to, type Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="wrap ftr-grid">
     <div>
       <Image src={lockup} alt="LumenWorks Cleaning and Property Services" width={300} />
-      <p class="ftr-note">Home cleaning for Durham and the Triangle. {SITE.hours}.</p>
+      <p class="ftr-note">{L(`Home cleaning for Durham and the Triangle. ${SITE.hours}.`, `Limpieza de casas en Durham y el Triángulo. ${SITE.hoursEs}.`)}</p>
     </div>
     <div>
-      <h2 class="ftr-h">Contact</h2>
+      <h2 class="ftr-h">{L('Contact', 'Contacto')}</h2>
       <ul>
-        <li><a href={SITE.phoneHref}>Call {SITE.phone}</a></li>
-        <li><a href={SITE.smsHref}>Text {SITE.phone}</a></li>
+        <li><a href={SITE.phoneHref}>{L('Call', 'Llamar:')} {SITE.phone}</a></li>
+        <li><a href={SITE.smsHref}>{L('Text', 'Texto:')} {SITE.phone}</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><a href={SITE.quoteUrl}>Get a free quote</a></li>
+        <li><a href={SITE.quoteUrl}>{L('Get a free quote', 'Cotización gratis')}</a></li>
       </ul>
     </div>
     <div>
-      <h2 class="ftr-h">Service area</h2>
+      <h2 class="ftr-h">{L('Service area', 'Zona de servicio')}</h2>
       <ul>{SITE.areas.map((a) => <li>{a}</li>)}</ul>
     </div>
     <div>
-      <h2 class="ftr-h">More</h2>
+      <h2 class="ftr-h">{L('More', 'Más')}</h2>
       <ul>
-        <li><a href="/careers/">Careers: clean with us</a></li>
-        <li><a href="/policies/">Booking and cancellation policy</a></li>
-        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href={to(lang, '/careers/')}>{L('Careers: clean with us', 'Empleo: limpie con nosotros')}</a></li>
+        <li><a href={to(lang, '/policies/')}>{L('Booking and cancellation policy', 'Política de reservas y cancelaciones')}</a></li>
+        <li><a href={to(lang, '/privacy/')}>{L('Privacy policy', 'Política de privacidad')}</a></li>
         <li><a href={SITE.facebook} rel="noopener">Facebook</a></li>
         <li><a href={SITE.nextdoor} rel="noopener">Nextdoor</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap ftr-base">© {year} LumenWorks. All rights reserved.</div>
+  <div class="wrap ftr-base">© {year} LumenWorks. {L('All rights reserved.', 'Todos los derechos reservados.')}</div>
 </footer>
 
 <style>
@@ -47,5 +51,5 @@ const year = new Date().getFullYear();
   a { text-decoration: none; }
   a:hover { color: var(--amber); }
   .ftr-base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #8D98AB; }
-  @media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr-grid > div:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 860px) { .ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ftr-grid a { overflow-wrap: anywhere; } .ftr-grid > div:first-child { grid-column: 1 / -1; } }
 </style>

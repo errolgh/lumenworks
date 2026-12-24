@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr, to, type Lang } from '../data/i18n';
+import { SITE, FEES } from '../data/site';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const money = (n: number) => '$' + n;
+---
+<Base lang={lang} title={L('Booking and Cancellation Policy | LumenWorks', 'Política de reservas y cancelaciones | LumenWorks')} description={L('How LumenWorks bookings, reservation fees, cancellations, lockouts and payments work.', 'Cómo funcionan las reservas, los cargos de reserva, las cancelaciones y los pagos en LumenWorks.')}>
+  <section class="pol">
+    <div class="wrap pol-in">
+      {lang === 'es' ? (<Fragment>
+      <p class="eyebrow">Políticas</p>
+      <h1>Política de reservas y cancelaciones</h1>
+      <p class="lede">En resumen: reserve 48 horas antes, avísenos 24 horas antes si cambian sus planes, y pague después de ver sus fotos.</p>
+
+      <h2>Reservas</h2>
+      <ul>
+        <li>Clientes nuevos: por favor reserven al menos 48 horas antes. Si necesita una fecha más pronto y tenemos espacio, hay un cargo por urgencia de {money(FEES.rushFee)}.</li>
+        <li>Un cargo de reserva de {money(FEES.reservationFee)} aparta su fecha. No es un cobro extra: se aplica a su limpieza y se descuenta del total.</li>
+        <li>Su precio se basa en los detalles y las fotos que nos manda. Si la casa está en peor estado de lo que se veía, le mandamos un nuevo precio por texto antes de empezar, y usted decide.</li>
+        <li>Los estimados valen por 14 días.</li>
+      </ul>
+
+      <h2>Cancelar o cambiar la fecha</h2>
+      <ul>
+        <li><strong>24 horas o más antes de su cita:</strong> su cargo de reserva pasa a la nueva fecha o se le devuelve.</li>
+        <li><strong>Menos de 24 horas antes:</strong> el cargo de reserva se queda para cubrir el tiempo de la persona que limpia.</li>
+        <li><strong>Si nosotros cancelamos:</strong> recibe un reembolso completo o una nueva fecha, lo que usted prefiera.</li>
+      </ul>
+
+      <h2>Cómo entramos</h2>
+      <ul>
+        <li>No tiene que estar en casa. Podemos usar una caja para llaves, un código o una llave. Mande los códigos por texto el día antes, no en ningún formulario.</li>
+        <li>Si no podemos entrar dentro de los 20 minutos de haber llegado, o la casa no está lista para limpiar, cuenta como visita perdida y el cargo de reserva se queda.</li>
+        <li>Nunca forzamos la entrada.</li>
+      </ul>
+
+      <h2>Pago</h2>
+      <ul>
+        <li>No se maneja dinero en la casa. Al terminar la limpieza, le mandamos las fotos de antes y después y una factura segura por el resto, que puede pagar con tarjeta o cuenta de banco.</li>
+        <li>Los descuentos por visitas repetidas aplican después de una primera limpieza a precio completo.</li>
+      </ul>
+
+      <h2>Preguntas</h2>
+      <p>Llame o mande un texto al <a href={SITE.phoneHref}>{SITE.phone}</a> o escriba a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>Esta es una traducción de nuestra política en inglés. Si hay alguna diferencia, vale la versión en inglés.</p>
+      </Fragment>) : (<Fragment>
+      <p class="eyebrow">Policies</p>
+      <h1>Booking and cancellation policy</h1>
+      <p class="lede">The short version: book 48 hours ahead, give us 24 hours if plans change, and pay after you see your photos.</p>
+
+      <h2>Booking</h2>
+      <ul>
+        <li>New customers please book at least 48 hours ahead. If you need a sooner date and we have an opening, there is a {money(FEES.rushFee)} rush fee.</li>
+        <li>A {money(FEES.reservationFee)} reservation fee holds your date. It is not an extra charge: it is applied toward your cleaning and comes off your total.</li>
+        <li>Your price is based on the details and photos you send. If the home is in heavier condition than shown, we text you a revised price before starting, and you decide.</li>
+        <li>Estimates are good for 14 days.</li>
+      </ul>
+
+      <h2>Cancelling or rescheduling</h2>
+      <ul>
+        <li><strong>24 hours or more before your appointment:</strong> your reservation fee moves to the new date or is refunded.</li>
+        <li><strong>Less than 24 hours before:</strong> the reservation fee is kept to cover the cleaner's time.</li>
+        <li><strong>If we cancel:</strong> you get a full refund or a new date, your choice.</li>
+      </ul>
+
+      <h2>Getting in</h2>
+      <ul>
+        <li>You don't need to be home. We can use a lockbox, door code or key. Send codes by text the day before, not on any form.</li>
+        <li>If we can't get in within 20 minutes of arriving, or the home isn't ready to clean, it counts as a lockout and the reservation fee is kept.</li>
+        <li>We never force entry.</li>
+      </ul>
+
+      <h2>Payment</h2>
+      <ul>
+        <li>No money changes hands on site. When the clean is done, we send your before and after photos and a secure invoice for the balance, payable by card or bank.</li>
+        <li>Repeat-visit discounts apply after a full-price first clean.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p>Call or text <a href={SITE.phoneHref}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </Fragment>)}
+    </div>
+  </section>
+</Base>
+<style>
+  .pol-in { max-width: 760px; }
+  .pol h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  .pol h2 { font-size: 1.8rem; margin-top: 2.5rem; }
+  .pol ul { padding-left: 1.2rem; display: grid; gap: .6rem; }
+  .pol li::marker { color: var(--amber); }
+</style>

@@ -1,22 +1,24 @@
 ---
 // Before/after comparison slider. With no photos it shows a styled placeholder.
 import { getImage } from 'astro:assets';
-interface Props { before?: ImageMetadata; after?: ImageMetadata; caption: string }
-const { before, after, caption } = Astro.props;
+import { tr, type Lang } from '../data/i18n';
+interface Props { before?: ImageMetadata; after?: ImageMetadata; caption: string; lang?: Lang }
+const { before, after, caption, lang = 'en' } = Astro.props;
+const L = tr(lang);
 const b = before ? await getImage({ src: before, width: 1200, format: 'webp' }) : null;
 const a = after ? await getImage({ src: after, width: 1200, format: 'webp' }) : null;
 ---
 <figure class="ba">
   <div class="ba-frame" style="--pos: 50%">
     <div class="ba-layer ba-before">
-      {b ? <img src={b.src} alt={`Before: ${caption}`} loading="lazy" /> : <div class="ph ph-before"><span>Photo soon</span></div>}
+      {b ? <img src={b.src} alt={`${L('Before', 'Antes')}: ${caption}`} loading="lazy" /> : <div class="ph ph-before"><span>{L('Photo soon', 'Foto pronto')}</span></div>}
     </div>
     <div class="ba-layer ba-after">
-      {a ? <img src={a.src} alt={`After: ${caption}`} loading="lazy" /> : <div class="ph ph-after"><span>Photo soon</span></div>}
+      {a ? <img src={a.src} alt={`${L('After', 'Después')}: ${caption}`} loading="lazy" /> : <div class="ph ph-after"><span>{L('Photo soon', 'Foto pronto')}</span></div>}
     </div>
-    <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+    <span class="tag tag-b">{L('Before', 'Antes')}</span><span class="tag tag-a">{L('After', 'Después')}</span>
     <div class="ba-handle" aria-hidden="true"><span></span></div>
-    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label={`Compare before and after: ${caption}`} />
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label={`${L('Compare before and after', 'Comparar antes y después')}: ${caption}`} />
   </div>
   <figcaption>{caption}</figcaption>
 </figure>

@@ -2,43 +2,57 @@
 import { Image } from 'astro:assets';
 import mark from '../assets/mark.png';
 import { SITE } from '../data/site';
-interface Props { careers?: boolean }
-const { careers = false } = Astro.props;
-const p = Astro.url.pathname === '/' ? '' : '/';
+import { tr, to, type Lang } from '../data/i18n';
+interface Props { careers?: boolean; lang?: Lang; enPath?: string }
+const { careers = false, lang = 'en', enPath = '/' } = Astro.props;
+const L = tr(lang);
+const home = to(lang, '/');
+const p = enPath === '/' ? '' : home;
 ---
 <div class="util">
   <div class="wrap util-in">
-    <span>{careers ? 'Now hiring house cleaners in Durham and the Triangle.' : `Home cleaning in Durham and the Triangle. ${SITE.hours}.`}</span>
-    <a href={SITE.smsHref}>Call or text {SITE.phone}</a>
+    <span>{careers ? L('Now hiring house cleaners in Durham and the Triangle.', 'Buscamos personal de limpieza en Durham y el Triángulo.') : L(`Home cleaning in Durham and the Triangle. ${SITE.hours}.`, `Limpieza de casas en Durham y el Triángulo. ${SITE.hoursEs}.`)}</span>
+    <div class="util-r">
+      <a href={SITE.smsHref}><span class="wide">{L('Call or text', 'Llame o mande un texto:')} </span>{SITE.phone}</a>
+      <nav class="lang" aria-label={L('Language', 'Idioma')}>
+        <a href={enPath} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+        <a href={'/es' + enPath} lang="es" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
+      </nav>
+    </div>
   </div>
 </div>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="/" aria-label="LumenWorks home">
+    <a class="brand" href={home} aria-label={L('LumenWorks home', 'LumenWorks, inicio')}>
       <Image src={mark} alt="" width={80} height={94} loading="eager" />
-      <span class="brand-txt"><span class="brand-name">LumenWorks</span><span class="brand-sub">Cleaning and property services</span></span>
+      <span class="brand-txt"><span class="brand-name">LumenWorks</span><span class="brand-sub">{L('Cleaning and property services', 'Limpieza y servicios para propiedades')}</span></span>
     </a>
-    <nav aria-label="Main">
-      <a href={`${p}#services`}>Services</a>
-      <a href={`${p}#pricing`}>Pricing</a>
-      <a href={`${p}#how`}>How it works</a>
-      <a href={`${p}#about`}>About</a>
-      <a href={`${p}#faq`}>FAQ</a>
+    <nav class="main" aria-label={L('Main', 'Principal')}>
+      <a href={`${p}#services`}>{L('Services', 'Servicios')}</a>
+      <a href={`${p}#pricing`}>{L('Pricing', 'Precios')}</a>
+      <a href={`${p}#how`}>{L('How it works', 'Cómo funciona')}</a>
+      <a href={`${p}#about`}>{L('About', 'Nosotros')}</a>
+      <a href={`${p}#faq`}>{L('FAQ', 'Preguntas')}</a>
     </nav>
-    <a class="btn btn-amber hdr-btn" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? 'Apply now' : 'Get a quote'}</a>
+    <a class="btn btn-amber hdr-btn" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Get a quote', 'Cotización')}</a>
   </div>
 </header>
 
 <div class="mbar">
-  <a href={SITE.smsHref}>Text</a>
-  <a href={SITE.phoneHref}>Call</a>
-  <a class="mbar-q" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? 'Apply now' : 'Free quote'}</a>
+  <a href={SITE.smsHref}>{L('Text', 'Texto')}</a>
+  <a href={SITE.phoneHref}>{L('Call', 'Llamar')}</a>
+  <a class="mbar-q" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Free quote', 'Cotización gratis')}</a>
 </div>
 
 <style>
   .util { background: var(--navy); color: #B9C5DE; font-size: .875rem; }
   .util-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
   .util a { text-decoration: none; color: #fff; font-weight: 600; }
+  .util-r { display: flex; align-items: center; gap: .5rem 1.5rem; }
+  .lang { display: flex; }
+  .util .lang a { padding: .1rem .7rem; font-weight: 500; color: #B9C5DE; }
+  .util .lang a + a { border-left: 1px solid rgba(255,255,255,.3); padding-right: 0; }
+  .util .lang a[aria-current] { color: var(--amber); font-weight: 700; }
   .hdr { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .hdr-in { display: flex; align-items: center; gap: 2rem; padding: 1rem 0; }
   .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
@@ -46,15 +60,17 @@ const p = Astro.url.pathname === '/' ? '' : '/';
   .brand-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
   .brand-name { font-family: var(--serif); font-size: 1.75rem; color: var(--navy); }
   .brand-sub { font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
-  nav { display: flex; gap: 2rem; margin-left: auto; font-size: .95rem; font-weight: 500; }
-  nav a { text-decoration: none; }
-  nav a:hover { color: var(--amber-ink); }
+  .main { display: flex; gap: clamp(1.1rem, 2vw, 2rem); margin-left: auto; font-size: .95rem; font-weight: 500; }
+  .main a { text-decoration: none; white-space: nowrap; }
+  .main a:hover { color: var(--amber-ink); }
   .hdr-btn { min-height: 46px; font-size: .95rem; }
   .mbar { display: none; }
-  @media (max-width: 960px) { nav { display: none; } .hdr-btn { margin-left: auto; } }
+  @media (max-width: 960px) { .main { display: none; } .hdr-btn { margin-left: auto; } }
   @media (max-width: 640px) {
-    .util-in span { display: none; }
-    .util-in { justify-content: center; }
+    .util-in > span { display: none; }
+    .util-r { flex: 1; justify-content: space-between; }
+    .util .lang a { padding-block: .45rem; }
+    .wide { display: none; }
     .hdr-in { padding: .75rem 0; }
     .brand-name { font-size: 1.5rem; }
     .brand-sub { font-size: .68rem; }

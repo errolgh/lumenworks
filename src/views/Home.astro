@@ -33,7 +33,7 @@ const FAQ = L([
   ['How much notice do you need?', `Please book at least 48 hours ahead. If you need us sooner and we have an opening, there is a ${money(FEES.rushFee)} rush fee.`],
   ['How do I pay?', `A ${money(FEES.reservationFee)} reservation fee holds your date, and it is applied toward your cleaning, so it comes off your total. The balance is due after the clean, once you have your photos, through a secure invoice you can pay by card or bank.`],
   ['What if I need to cancel or reschedule?', 'Give us at least 24 hours and your reservation fee moves to the new date or is refunded. With less notice, or if we cannot get in, the reservation fee is kept to cover the cleaner\'s time.'],
-  ['Do you clean homes with pets?', 'Yes. Mention them on the quote form. Heavy shedding takes a bit longer.'],
+  ['Do you clean homes with pets?', 'Yes. Mention them on the estimate form. Heavy shedding takes a bit longer.'],
   ['Why is a first clean full price?', 'The first visit takes longer because we are catching up on everything. Repeat visits go faster, so they cost less.'],
   ['Do you charge extra outside Durham?', `Durham and RTP have no travel fee. Chapel Hill, Morrisville and Cary add ${money(FEES.areaFee)}.`],
 ], [
@@ -60,10 +60,10 @@ const FAQ = L([
           <h1>{L(`House cleaning in Durham, with photos when we finish.`, `Limpieza de casas en Durham, con fotos al terminar.`)}</h1>
           <p class="lede">{L(`We do deep cleans, move-outs, rental turnovers and regular cleaning. We work evenings and weekends, and you get photos of every room before you pay.`, `Hacemos limpiezas profundas, de mudanza, de propiedades en renta y limpieza regular. Trabajamos por las tardes y los fines de semana, y usted recibe fotos de cada cuarto antes de pagar.`)}</p>
           <div class="cta-row">
-            <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get a free quote`, `Cotización gratis`)}</a>
+            <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get a free estimate`, `Estimado gratis`)}</a>
             <a class="btn btn-ghost" href="#pricing">{L(`See pricing`, `Ver precios`)}</a>
           </div>
-          <p class="hero-note">{L(<Fragment>The quote form takes about a minute. Or <a href={SITE.smsHref}>text</a> or <a href={SITE.phoneHref}>call {SITE.phone}</a>.</Fragment>, <Fragment>El formulario toma un minuto y está en inglés. Si prefiere español, <a href={SITE.smsHref}>mándenos un texto al {SITE.phone}</a>.</Fragment>)}</p>
+          <p class="hero-note">{L(<Fragment>The estimate form takes about a minute. Or <a href={SITE.smsHref}>text</a> or <a href={SITE.phoneHref}>call {SITE.phone}</a>.</Fragment>, <Fragment>El formulario toma un minuto y está en inglés. Si prefiere español, <a href={SITE.smsHref}>mándenos un texto al {SITE.phone}</a>.</Fragment>)}</p>
         </div>
         <dl class="chips">
           <div><dt>{L(`Regular cleaning`, `Limpieza regular`)}</dt><dd>{L('from', 'desde')} {money(price('std', HOMES[0].home))}</dd></div>
@@ -79,7 +79,7 @@ const FAQ = L([
     <div class="promo" data-until={PROMO.ends}>
       <div class="wrap promo-in">
                 <p>{L(<Fragment><strong>New customers: {money(PROMO.amount)} off your first clean</strong> of {money(PROMO.minimum)} or more, booked by {PROMO.endsLabel}.</Fragment>, <Fragment><strong>Clientes nuevos: {money(PROMO.amount)} de descuento en su primera limpieza</strong> de {money(PROMO.minimum)} o más, reservando hasta el {PROMO.endsLabelEs}.</Fragment>)}</p>
-        <a href={SITE.quoteUrl}>{L(`Claim it on the quote form`, `Pídalo en el formulario`)}</a>
+        <a href={SITE.quoteUrl}>{L(`Claim it on the estimate form`, `Pídalo en el formulario`)}</a>
       </div>
     </div>
   )}
@@ -126,7 +126,7 @@ const FAQ = L([
     <div class="wrap pricing-in">
       <aside class="price-side">
         <h2>{L(`Pricing`, `Precios`)}</h2>
-        <p class="muted">{L(`Price depends on the size and condition of the home. These are starting points. The quote form gives you the actual number.`, `El precio depende del tamaño y el estado de la casa. Estos son precios iniciales. Con el formulario recibe el precio de su casa.`)}</p>
+        <p class="muted">{L(`Price depends on the size and condition of the home. These are starting points. Fill out the form for an estimate, then we go over the details with you and confirm the final price before you book.`, `El precio depende del tamaño y el estado de la casa. Estos son precios iniciales. Llene el formulario para recibir un estimado; luego revisamos los detalles con usted y confirmamos el precio final antes de reservar.`)}</p>
         {promoLive && (
           <p class="side-box" data-until={PROMO.ends}><strong>{L(`${money(PROMO.amount)} off your first clean`, `${money(PROMO.amount)} de descuento en su primera limpieza`)}</strong><span>{L(`New customers, on cleans of ${money(PROMO.minimum)} or more booked by ${PROMO.endsLabel}. Not valid on rental turnovers.`, `Clientes nuevos, en limpiezas de ${money(PROMO.minimum)} o más reservadas hasta el ${PROMO.endsLabelEs}. No aplica a limpiezas entre inquilinos.`)}</span></p>
         )}
@@ -152,7 +152,7 @@ const FAQ = L([
           ))}
         </ul>
         <p class="fine">{L(`Starting prices are for a 1 bedroom, 1 bath home in normal shape. Bigger homes, heavy buildup, pets and add-ons cost more. If the home is messier than your photos showed, we text you a new price before we start. Chapel Hill, Morrisville and Cary have a small travel fee.`, `Los precios iniciales son para una casa de 1 recámara y 1 baño en estado normal. Las casas más grandes, la suciedad acumulada, las mascotas y los extras cuestan más. Si la casa está más sucia de lo que mostraban sus fotos, le mandamos un nuevo precio por texto antes de empezar. Chapel Hill, Morrisville y Cary tienen un pequeño cargo por viaje.`)}</p>
-        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get my exact price`, `Pedir mi precio exacto`)}</a>
+        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get my free estimate`, `Pedir mi estimado gratis`)}</a>
 
         <h3 class="extras-h">{L(`Extras you can add`, `Extras que puede agregar`)}</h3>
         <ul class="extras">
@@ -179,13 +179,13 @@ const FAQ = L([
     <div class="wrap">
       <h2>{L(`How booking works`, `Cómo reservar`)}</h2>
       <ol class="steps">
-        <li><span class="num">1</span><h3>{L(`Get your price`, `Reciba su precio`)}</h3><p>{L(`Fill out the quote form, or call or text. The estimate comes by email, usually within a few minutes.`, `Llene el formulario, llame o mande un texto. El estimado del formulario llega por correo electrónico, en inglés, casi siempre en unos minutos.`)}</p></li>
+        <li><span class="num">1</span><h3>{L(`Get your estimate`, `Reciba su estimado`)}</h3><p>{L(`Fill out the form, or call or text. Your estimate comes by email, usually within a few minutes. It can change once we talk about which rooms and details matter to you.`, `Llene el formulario, llame o mande un texto. El estimado del formulario llega por correo electrónico, en inglés, casi siempre en unos minutos. Puede cambiar cuando hablemos de los cuartos y detalles que más le importan.`)}</p></li>
         <li><span class="num">2</span><h3>{L(`Hold your date`, `Aparte su fecha`)}</h3><p>{L(`A ${money(FEES.reservationFee)} reservation fee holds your spot and is applied toward your cleaning. Then tell us how to get in.`, `Un cargo de reserva de ${money(FEES.reservationFee)} aparta su lugar y se descuenta del total de su limpieza. Luego nos dice cómo entrar.`)}</p></li>
         <li><span class="num">3</span><h3>{L(`We clean`, `Limpiamos`)}</h3><p>{L(`We follow a written checklist for your home and text you when we get there and when we leave.`, `Seguimos una lista escrita para su casa y le mandamos un texto al llegar y al salir.`)}</p></li>
         <li><span class="num">4</span><h3>{L(`You see it, then pay`, `Usted lo ve y luego paga`)}</h3><p>{L(`We send the photos, then an invoice for the rest. Pay by card or bank.`, `Le mandamos las fotos y luego la factura por el resto. Pague con tarjeta o cuenta de banco.`)}</p></li>
       </ol>
       <div class="how-cta">
-        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get my free quote`, `Pedir mi cotización gratis`)}</a>
+        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get my free estimate`, `Pedir mi estimado gratis`)}</a>
         <span>{L(<Fragment>Or <a href={SITE.smsHref}>text {SITE.phone}</a>.</Fragment>, <Fragment>O <a href={SITE.smsHref}>mande un texto al {SITE.phone}</a>.</Fragment>)}</span>
       </div>
     </div>
@@ -234,10 +234,10 @@ const FAQ = L([
   <!-- QUOTE CTA -->
   <section id="quote" class="quote">
     <div class="wrap quote-in">
-      <h2>{L(`Get a price`, `Pida su precio`)}</h2>
+      <h2>{L(`Get an estimate`, `Pida su estimado`)}</h2>
       <p>{L(`Answer a few questions about your home. The estimate comes to your email.`, `Conteste unas preguntas sobre su casa. El formulario y el estimado por correo están en inglés. Si prefiere español, mándenos un texto.`)}</p>
       <div class="cta-row">
-        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get a free quote`, `Cotización gratis`)}</a>
+        <a class="btn btn-amber" href={SITE.quoteUrl}>{L(`Get a free estimate`, `Estimado gratis`)}</a>
         <a class="btn btn-ghost" href={SITE.smsHref}>{L(`Text ${SITE.phone}`, `Texto al ${SITE.phone}`)}</a>
       </div>
       <p class="quote-alt">{L(<Fragment>Or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a></Fragment>, <Fragment>O escriba a <a href={`mailto:${SITE.email}`}>{SITE.email}</a></Fragment>)}</p>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../assets/mark.png';
+import Flag from './Flag.astro';
 import { SITE } from '../data/site';
 import { tr, to, type Lang } from '../data/i18n';
 interface Props { careers?: boolean; lang?: Lang; enPath?: string }
@@ -15,8 +16,8 @@ const p = enPath === '/' ? '' : home;
     <div class="util-r">
       <a href={SITE.smsHref}><span class="wide">{L('Call or text', 'Llame o mande un texto:')} </span>{SITE.phone}</a>
       <nav class="lang" aria-label={L('Language', 'Idioma')}>
-        <a href={enPath} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
-        <a href={'/es' + enPath} lang="es" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
+        <a href={enPath} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}><Flag country="us" />EN</a>
+        <a href={'/es' + enPath} lang="es" hreflang="es" aria-label="Español" aria-current={lang === 'es' ? 'true' : undefined}><Flag country="es" />ES</a>
       </nav>
     </div>
   </div>
@@ -34,14 +35,14 @@ const p = enPath === '/' ? '' : home;
       <a href={`${p}#about`}>{L('About', 'Nosotros')}</a>
       <a href={`${p}#faq`}>{L('FAQ', 'Preguntas')}</a>
     </nav>
-    <a class="btn btn-amber hdr-btn" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Get a quote', 'Cotización')}</a>
+    <a class="btn btn-amber hdr-btn" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Free estimate', 'Estimado gratis')}</a>
   </div>
 </header>
 
 <div class="mbar">
   <a href={SITE.smsHref}>{L('Text', 'Texto')}</a>
   <a href={SITE.phoneHref}>{L('Call', 'Llamar')}</a>
-  <a class="mbar-q" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Free quote', 'Cotización gratis')}</a>
+  <a class="mbar-q" href={careers ? '#apply' : SITE.quoteUrl}>{careers ? L('Apply now', 'Aplicar') : L('Free estimate', 'Estimado gratis')}</a>
 </div>
 
 <style>
@@ -50,7 +51,7 @@ const p = enPath === '/' ? '' : home;
   .util a { text-decoration: none; color: #fff; font-weight: 600; }
   .util-r { display: flex; align-items: center; gap: .5rem 1.5rem; }
   .lang { display: flex; }
-  .util .lang a { padding: .1rem .7rem; font-weight: 500; color: #B9C5DE; }
+  .util .lang a { display: flex; align-items: center; gap: .4rem; padding: .1rem .7rem; font-weight: 500; color: #B9C5DE; }
   .util .lang a + a { border-left: 1px solid rgba(255,255,255,.3); padding-right: 0; }
   .util .lang a[aria-current] { color: var(--amber); font-weight: 700; }
   .hdr { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }

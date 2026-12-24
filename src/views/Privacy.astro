@@ -16,18 +16,18 @@ const updatedEs = '24 de diciembre de 2026';
       <h1>Política de privacidad</h1>
       <p class="lede">Última actualización: {updatedEs}</p>
 
-      <p>LumenWorks es un negocio de limpieza de casas en Durham, Carolina del Norte. Esta página explica qué información recopilamos cuando pide una cotización, reserva una limpieza, solicita trabajo o se comunica con nosotros, qué hacemos con ella y qué puede pedirnos cambiar. Si algo no está claro, mándenos un texto o un correo.</p>
+      <p>LumenWorks es un negocio de limpieza de casas en Durham, Carolina del Norte. Esta página explica qué información recopilamos cuando pide un estimado, reserva una limpieza, solicita trabajo o se comunica con nosotros, qué hacemos con ella y qué puede pedirnos cambiar. Si algo no está claro, mándenos un texto o un correo.</p>
 
       <h2>Qué recopilamos</h2>
       <ul>
-        <li><strong>Cotizaciones.</strong> Cuando llena nuestro formulario, o uno en Facebook o Instagram, recopilamos su nombre, teléfono, correo electrónico, código postal o dirección, detalles de su casa (recámaras, baños, estado, mascotas), el servicio y las fechas que quiere, y las fotos o notas que mande.</li>
+        <li><strong>Estimados.</strong> Cuando llena nuestro formulario, o uno en Facebook o Instagram, recopilamos su nombre, teléfono, correo electrónico, código postal o dirección, detalles de su casa (recámaras, baños, estado, mascotas), el servicio y las fechas que quiere, y las fotos o notas que mande.</li>
         <li><strong>Reservas.</strong> Para programar una limpieza recopilamos cómo entrar a su casa, notas sobre la alarma y el estacionamiento, y un contacto de respaldo. Le pedimos mandar los códigos de la puerta o de la caja para llaves por texto, no en un formulario.</li>
         <li><strong>Pagos.</strong> Los cargos de reserva y las facturas se pagan por Stripe. Stripe maneja los datos de su tarjeta o banco. Nosotros vemos su nombre, la cantidad y si el pago pasó, pero nunca vemos ni guardamos el número completo de su tarjeta.</li>
         <li><strong>Llamadas, textos y correos.</strong> Si se comunica con nosotros, guardamos los mensajes y su teléfono o correo para contestarle y tener un registro de su trabajo.</li>
         <li><strong>Solicitudes de trabajo.</strong> Si solicita limpiar con nosotros, recopilamos su nombre, teléfono, zona, experiencia, los días que tiene libres y lo demás que nos cuente. Lo usamos solo para decidir sobre el trabajo y comunicarnos con usted.</li>
         <li><strong>Fotos del trabajo.</strong> Tomamos fotos de antes y después de las áreas que limpiamos y se las mandamos.</li>
         {SITE.metaPixelId ? (
-          <li><strong>Este sitio web.</strong> Usamos el Meta Pixel, un pequeño código de Meta (Facebook e Instagram). Usa cookies para registrar qué páginas visita aquí y si toca para pedir una cotización, llamarnos o mandarnos un texto. No lo usamos en la página de empleo. Meta lo usa para mostrar nuestros anuncios a personas que visitaron el sitio y para decirnos qué anuncios funcionan. No le mandamos a Meta su nombre, su teléfono ni sus respuestas de los formularios de este sitio. Puede desactivar los anuncios basados en visitas a sitios en la configuración de anuncios de Facebook o Instagram, o bloquear las cookies de terceros en su navegador. Nuestro proveedor de alojamiento web también guarda registros normales del servidor (como la dirección IP y el tipo de navegador) por seguridad.</li>
+          <li><strong>Este sitio web.</strong> Usamos el Meta Pixel, un pequeño código de Meta (Facebook e Instagram). Usa cookies para registrar qué páginas visita aquí y si toca para pedir un estimado, llamarnos o mandarnos un texto. No lo usamos en la página de empleo. Meta lo usa para mostrar nuestros anuncios a personas que visitaron el sitio y para decirnos qué anuncios funcionan. No le mandamos a Meta su nombre, su teléfono ni sus respuestas de los formularios de este sitio. Puede desactivar los anuncios basados en visitas a sitios en la configuración de anuncios de Facebook o Instagram, o bloquear las cookies de terceros en su navegador. Nuestro proveedor de alojamiento web también guarda registros normales del servidor (como la dirección IP y el tipo de navegador) por seguridad.</li>
         ) : (
           <li><strong>Este sitio web.</strong> El sitio no usa cookies de publicidad ni píxeles de rastreo. Nuestro proveedor de alojamiento web guarda registros normales del servidor (como la dirección IP y el tipo de navegador) por seguridad y para mantener el sitio funcionando.</li>
         )}
@@ -36,9 +36,9 @@ const updatedEs = '24 de diciembre de 2026';
       <h2>Cómo la usamos</h2>
       <ul>
         <li>Para darle un precio, programar y hacer la limpieza, y mandarle fotos y facturas.</li>
-        <li>Para mandarle textos, llamarle o escribirle sobre su cotización o reserva.</li>
+        <li>Para mandarle textos, llamarle o escribirle sobre su estimado o reserva.</li>
         <li>Para guardar registros de trabajos, pagos y cualquier problema.</li>
-        <li>Para dar seguimiento a una cotización que pidió, y para mandarle ofertas de vez en cuando por correo si nos dio su correo al pedir una cotización o reservar. Puede cancelar cuando quiera.</li>
+        <li>Para dar seguimiento a un estimado que pidió, y para mandarle ofertas de vez en cuando por correo si nos dio su correo al pedir un estimado o reservar. Puede cancelar cuando quiera.</li>
         <li>Para mandarle textos de promoción, pero solo si usted lo acepta.</li>
       </ul>
       <p>No vendemos su información personal ni la compartimos con nadie para su propia publicidad.</p>
@@ -46,7 +46,7 @@ const updatedEs = '24 de diciembre de 2026';
       <h2>Con quién la compartimos</h2>
       <ul>
         <li><strong>Las personas que limpian.</strong> Quien limpia su casa recibe la dirección, las instrucciones para entrar y los detalles que necesita para esa visita.</li>
-        <li><strong>Proveedores que nos ayudan a operar.</strong> Tally (nuestros formularios de cotización y reserva), Google (correo, calendario y registros de trabajos), Stripe (pagos), Meta (si usó un formulario de Facebook o Instagram{SITE.metaPixelId ? ', y el Meta Pixel descrito arriba' : ''}), nuestra compañía de teléfono y Netlify (alojamiento del sitio y solicitudes de trabajo). Manejan su información por nosotros según sus propios términos de privacidad.</li>
+        <li><strong>Proveedores que nos ayudan a operar.</strong> Tally (nuestros formularios de estimado y reserva), Google (correo, calendario y registros de trabajos), Stripe (pagos), Meta (si usó un formulario de Facebook o Instagram{SITE.metaPixelId ? ', y el Meta Pixel descrito arriba' : ''}), nuestra compañía de teléfono y Netlify (alojamiento del sitio y solicitudes de trabajo). Manejan su información por nosotros según sus propios términos de privacidad.</li>
         <li><strong>Cuando la ley lo exige,</strong> o para proteger a nuestro equipo, a nuestros clientes o a nuestro negocio.</li>
       </ul>
 
@@ -54,10 +54,10 @@ const updatedEs = '24 de diciembre de 2026';
       <p>Las fotos del trabajo son para usted y para nuestros registros. No publicaremos fotos de su casa en nuestro sitio ni en redes sociales a menos que usted lo autorice, y no mostraremos su dirección, el número de la casa ni nada que le identifique.</p>
 
       <h2>Mensajes de texto</h2>
-      <p>Si nos da su número, podemos mandarle textos sobre su cotización, cita, llegada, fotos, pago o solicitud de trabajo. Pueden aplicar tarifas de mensajes y datos. Responda STOP para dejar de recibir textos en cualquier momento.</p>
+      <p>Si nos da su número, podemos mandarle textos sobre su estimado, cita, llegada, fotos, pago o solicitud de trabajo. Pueden aplicar tarifas de mensajes y datos. Responda STOP para dejar de recibir textos en cualquier momento.</p>
 
       <h2>Cuánto tiempo la guardamos</h2>
-      <p>Guardamos los registros de trabajos y pagos el tiempo que los necesitemos para operar el negocio y cumplir con los requisitos legales y de impuestos. Las cotizaciones que no terminan en una reserva se borran después de unos dos años. Los códigos de acceso se borran cuando termina su servicio con nosotros.</p>
+      <p>Guardamos los registros de trabajos y pagos el tiempo que los necesitemos para operar el negocio y cumplir con los requisitos legales y de impuestos. Los estimados que no terminan en una reserva se borran después de unos dos años. Los códigos de acceso se borran cuando termina su servicio con nosotros.</p>
 
       <h2>Sus opciones</h2>
       <p>Puede pedirnos que le mostremos, corrijamos o borremos la información que tenemos sobre usted, a menos que debamos guardarla por razones legales o de impuestos. Escriba a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o mande un texto al <a href={SITE.smsHref}>{SITE.phone}</a>.</p>
@@ -75,18 +75,18 @@ const updatedEs = '24 de diciembre de 2026';
       <h1>Privacy policy</h1>
       <p class="lede">Last updated {updated}</p>
 
-      <p>LumenWorks is a home cleaning business in Durham, North Carolina. This page explains what information we collect when you ask for a quote, book a clean, apply for work or contact us, what we do with it, and what you can ask us to change. If anything here is unclear, text or email us.</p>
+      <p>LumenWorks is a home cleaning business in Durham, North Carolina. This page explains what information we collect when you ask for an estimate, book a clean, apply for work or contact us, what we do with it, and what you can ask us to change. If anything here is unclear, text or email us.</p>
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>Quote requests.</strong> When you fill out our quote form, or a lead form on Facebook or Instagram, we collect your name, phone number, email, ZIP code or address, details about your home (bedrooms, bathrooms, condition, pets), the service and dates you want, and any photos or notes you send.</li>
+        <li><strong>Estimate requests.</strong> When you fill out our estimate form, or a lead form on Facebook or Instagram, we collect your name, phone number, email, ZIP code or address, details about your home (bedrooms, bathrooms, condition, pets), the service and dates you want, and any photos or notes you send.</li>
         <li><strong>Bookings.</strong> To schedule a clean we collect how we get into your home, alarm and parking notes, and a backup contact. We ask you to send door or lockbox codes by text, not on a form.</li>
         <li><strong>Payments.</strong> Reservation fees and invoices are paid through Stripe. Stripe handles your card or bank details. We see your name, the amount and whether the payment went through, but we never see or store your full card number.</li>
         <li><strong>Calls, texts and email.</strong> If you contact us, we keep the messages and your phone number or email so we can reply and keep a record of your job.</li>
         <li><strong>Job applications.</strong> If you apply to clean with us, we collect your name, phone number, area, experience, the days you're free and anything else you tell us. We use it only to decide about the work and to contact you.</li>
         <li><strong>Job photos.</strong> We take before and after photos of the areas we clean and send them to you.</li>
         {SITE.metaPixelId ? (
-          <li><strong>This website.</strong> We use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It uses cookies to record which pages you visit here and whether you tap to get a quote, call or text us. We don't use it on our careers page. Meta uses this to show our ads to people who have visited the site and to tell us which ads work. We don't send Meta your name, phone number or form answers from this site. You can turn off ads based on site visits in your Facebook or Instagram ad settings, or block third-party cookies in your browser. Our web host also keeps standard server logs (such as IP address and browser type) for security.</li>
+          <li><strong>This website.</strong> We use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It uses cookies to record which pages you visit here and whether you tap to get an estimate, call or text us. We don't use it on our careers page. Meta uses this to show our ads to people who have visited the site and to tell us which ads work. We don't send Meta your name, phone number or form answers from this site. You can turn off ads based on site visits in your Facebook or Instagram ad settings, or block third-party cookies in your browser. Our web host also keeps standard server logs (such as IP address and browser type) for security.</li>
         ) : (
           <li><strong>This website.</strong> The site does not use advertising cookies or tracking pixels. Our web host keeps standard server logs (such as IP address and browser type) for security and to keep the site running.</li>
         )}
@@ -95,9 +95,9 @@ const updatedEs = '24 de diciembre de 2026';
       <h2>How we use it</h2>
       <ul>
         <li>To give you a price, schedule and do the clean, and send you photos and invoices.</li>
-        <li>To text, call or email you about your quote or booking.</li>
+        <li>To text, call or email you about your estimate or booking.</li>
         <li>To keep records of past jobs, payments and any issues.</li>
-        <li>To follow up on a quote you asked for, and to email you occasional offers if you gave us your email with a quote request or booking. You can opt out at any time.</li>
+        <li>To follow up on an estimate you asked for, and to email you occasional offers if you gave us your email with an estimate request or booking. You can opt out at any time.</li>
         <li>To send marketing texts, but only if you agree to them.</li>
       </ul>
       <p>We do not sell your personal information, and we do not share it with anyone for their own marketing.</p>
@@ -105,7 +105,7 @@ const updatedEs = '24 de diciembre de 2026';
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Our cleaners.</strong> The person cleaning your home gets the address, access instructions and job details they need for that visit.</li>
-        <li><strong>Service providers that run our business.</strong> Tally (our quote and booking forms), Google (email, calendar and job records), Stripe (payments), Meta (if you used a Facebook or Instagram lead form{SITE.metaPixelId ? ', and the Meta Pixel described above' : ''}), our phone carrier, and Netlify (website hosting and job applications). They handle your information on our behalf under their own privacy terms.</li>
+        <li><strong>Service providers that run our business.</strong> Tally (our estimate and booking forms), Google (email, calendar and job records), Stripe (payments), Meta (if you used a Facebook or Instagram lead form{SITE.metaPixelId ? ', and the Meta Pixel described above' : ''}), our phone carrier, and Netlify (website hosting and job applications). They handle your information on our behalf under their own privacy terms.</li>
         <li><strong>When the law requires it,</strong> or to protect our crew, our customers or our business.</li>
       </ul>
 
@@ -113,10 +113,10 @@ const updatedEs = '24 de diciembre de 2026';
       <p>Job photos are for you and our records. We will not post photos of your home on our website or social media unless you say it's okay, and we won't show your address, house number or anything that identifies you.</p>
 
       <h2>Text messages</h2>
-      <p>If you give us your number, we may text you about your quote, appointment, arrival, photos, payment or job application. Message and data rates may apply. Reply STOP to stop texts at any time.</p>
+      <p>If you give us your number, we may text you about your estimate, appointment, arrival, photos, payment or job application. Message and data rates may apply. Reply STOP to stop texts at any time.</p>
 
       <h2>How long we keep it</h2>
-      <p>We keep job and payment records as long as we need them to run the business and meet tax and legal requirements. Quote requests that never turn into a booking are deleted after about two years. Access codes are deleted once your service with us ends.</p>
+      <p>We keep job and payment records as long as we need them to run the business and meet tax and legal requirements. Estimate requests that never turn into a booking are deleted after about two years. Access codes are deleted once your service with us ends.</p>
 
       <h2>Your choices</h2>
       <p>You can ask us to show you the information we have about you, correct it, or delete it, unless we need to keep it for legal or tax reasons. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or text <a href={SITE.smsHref}>{SITE.phone}</a>.</p>

@@ -15,12 +15,12 @@ const year = new Date().getFullYear();
       <p class="ftr-note">{L(`Home cleaning for Durham and the Triangle. ${SITE.hours}.`, `Limpieza de casas en Durham y el Triángulo. ${SITE.hoursEs}.`)}</p>
     </div>
     <div>
-      <h2 class="ftr-h">{L('Contact', 'Contacto')}</h2>
+      <h2 class="ftr-h"><a href={SITE.phoneHref}>{L('Call/text', 'Llame o texto')} <span class="nw">{SITE.phone}</span></a></h2>
       <ul>
-        <li><a href={SITE.phoneHref}>{L('Call', 'Llamar:')} {SITE.phone}</a></li>
-        <li><a href={SITE.smsHref}>{L('Text', 'Texto:')} {SITE.phone}</a></li>
+        <li><a href={SITE.phoneHref}>{L('Call us', 'Llámenos')}</a></li>
+        <li><a href={SITE.smsHref}>{L('Text us', 'Mándenos un texto')}</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><a href={SITE.quoteUrl}>{L('Get a free quote', 'Cotización gratis')}</a></li>
+        <li><a href={SITE.quoteUrl}>{L('Get a free estimate', 'Estimado gratis')}</a></li>
       </ul>
     </div>
     <div>
@@ -28,17 +28,22 @@ const year = new Date().getFullYear();
       <ul>{SITE.areas.map((a) => <li>{a}</li>)}</ul>
     </div>
     <div>
-      <h2 class="ftr-h">{L('More', 'Más')}</h2>
+      <h2 class="ftr-h"><a href={to(lang, '/careers/')}>{L('Careers', 'Empleo')}</a></h2>
       <ul>
-        <li><a href={to(lang, '/careers/')}>{L('Careers: clean with us', 'Empleo: limpie con nosotros')}</a></li>
-        <li><a href={to(lang, '/policies/')}>{L('Booking and cancellation policy', 'Política de reservas y cancelaciones')}</a></li>
-        <li><a href={to(lang, '/privacy/')}>{L('Privacy policy', 'Política de privacidad')}</a></li>
-        <li><a href={SITE.facebook} rel="noopener">Facebook</a></li>
-        <li><a href={SITE.nextdoor} rel="noopener">Nextdoor</a></li>
+        <li><a href={to(lang, '/careers/')}>{L('Clean with us', 'Limpie con nosotros')}</a></li>
+        <li><a href={to(lang, '/careers/') + '#apply'}>{L('Apply now', 'Aplicar')}</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap ftr-base">© {year} LumenWorks. {L('All rights reserved.', 'Todos los derechos reservados.')}</div>
+  <div class="wrap ftr-base">
+    <span>© {year} LumenWorks. {L('All rights reserved.', 'Todos los derechos reservados.')}</span>
+    <ul class="ftr-links">
+      <li><a href={to(lang, '/policies/')}>{L('Booking and cancellation policy', 'Política de reservas y cancelaciones')}</a></li>
+      <li><a href={to(lang, '/privacy/')}>{L('Privacy policy', 'Política de privacidad')}</a></li>
+      <li><a href={SITE.facebook} rel="noopener">Facebook</a></li>
+      <li><a href={SITE.nextdoor} rel="noopener">Nextdoor</a></li>
+    </ul>
+  </div>
 </footer>
 
 <style>
@@ -46,10 +51,13 @@ const year = new Date().getFullYear();
   .ftr-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
   .ftr-grid img { width: 260px; margin-bottom: 1.25rem; }
   .ftr-note { color: #A9B3C4; max-width: 22rem; }
-  .ftr-h { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 1rem; }
+  .ftr-h { line-height: 1.5; font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 1rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
   a { text-decoration: none; }
   a:hover { color: var(--amber); }
-  .ftr-base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #8D98AB; }
+  .ftr-base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #A9B3C4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+  .ftr-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .nw { white-space: nowrap; }
   @media (max-width: 860px) { .ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ftr-grid a { overflow-wrap: anywhere; } .ftr-grid > div:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .ftr-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.25rem 1rem; } .ftr-grid li { font-size: .9rem; } }
 </style>

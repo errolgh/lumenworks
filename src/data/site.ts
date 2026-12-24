@@ -17,6 +17,8 @@ export const SITE = {
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
   hours: 'Evenings and weekends',
   hoursEs: 'Tardes y fines de semana',
+  // IRS 1099-NEC reporting amount for 2027 (Rev. Proc. 2026-35). Changes every year.
+  taxFormAmount: '$2,100',
   // Meta Pixel ID from Events Manager (a number). Empty = no Pixel on the site.
   metaPixelId: '1686216886296345',
 };

@@ -58,15 +58,15 @@ const STEPS = L([
 ]);
 
 const FAQ = L([
-  ['When do I get paid?', 'Your first few jobs are each paid within a few days of finishing. Before your first payment we will ask you for a W-9, a one-page tax form for contractors.'],
-  ['Is this an employee job?', 'No. You would work as an independent contractor (1099). That means you handle your own taxes, and you are free to clean for other people too.'],
+  ['When do I get paid?', 'Your first few jobs are each paid within a few days of finishing. After that, you get paid the following Friday.'],
+  ['Is this an employee job?', `No. You would work as an independent contractor (1099). That means you handle your own taxes, and you are free to clean for other people too. Before you reach ${SITE.taxFormAmount} with us in a year, we need a W-9 from you, a one-page tax form, to keep sending you jobs.`],
   ['Where are the homes?', 'Around Durham, Chapel Hill, Cary, Apex and Raleigh. Tell us where you live and how far you like to drive.'],
   ['What does a job look like?', 'You get a room by room checklist for that home. Text us when you arrive, take before and after photos, and text us when you finish.'],
   ['Do I need to bring my own supplies?', 'Bring your vacuum and everyday basics. We provide the specialty products and add a supply allowance to each job.'],
   ['Does it cost anything to apply?', 'No. We will never ask you for money, a check or a verification code. If someone using our name does, it isn\'t us.'],
 ], [
-  ['¿Cuándo me pagan?', 'Sus primeros trabajos se pagan, cada uno, a los pocos días de terminarlo. Antes del primer pago le pediremos un W-9, un formulario de impuestos de una página para contratistas.'],
-  ['¿Es un puesto de empleado?', 'No. Trabajaría como contratista independiente (1099). Eso significa que usted se encarga de sus propios impuestos y puede limpiar para otras personas también.'],
+  ['¿Cuándo me pagan?', 'Sus primeros trabajos se pagan, cada uno, a los pocos días de terminarlo. Después, se le paga el viernes siguiente.'],
+  ['¿Es un puesto de empleado?', `No. Trabajaría como contratista independiente (1099). Eso significa que usted se encarga de sus propios impuestos y puede limpiar para otras personas también. Antes de llegar a ${SITE.taxFormAmount} con nosotros en un año, necesitamos su W-9, un formulario de impuestos de una página, para seguir mandándole trabajos.`],
   ['¿Dónde están las casas?', 'En Durham, Chapel Hill, Cary, Apex y Raleigh. Díganos dónde vive y qué tan lejos le gusta manejar.'],
   ['¿Cómo es un trabajo?', 'Recibe una lista de tareas, cuarto por cuarto, para esa casa. Mándenos un texto al llegar, tome fotos de antes y después, y mándenos otro texto al terminar.'],
   ['¿Tengo que llevar mis propios materiales?', 'Lleve su aspiradora y los productos básicos. Nosotros ponemos los productos especiales y sumamos una ayuda para materiales en cada trabajo.'],
@@ -137,7 +137,9 @@ const YEARS = [['Less than 1 year', 'Menos de 1 año'], ['1 to 3 years', 'De 1 a
         </div>
       </div>
 
-      <form name="cleaner-application" id="cleaner-form" novalidate data-phone={L('Please check your phone number. It needs 10 digits.', 'Revise su número de teléfono. Debe tener 10 dígitos.')} data-missing={L('Please fill in the boxes marked in red.', 'Por favor llene los campos marcados en rojo.')}>
+      <form name="cleaner-application" id="cleaner-form" method="POST" action={to(lang, '/careers/')} data-netlify="true" netlify-honeypot="website" novalidate data-failed={L(`That didn't go through. Please text CLEANER to ${SITE.phone} instead.`, `No se pudo enviar. Por favor mande CLEANER por texto al ${SITE.phone}.`)} data-phone={L('Please check your phone number. It needs 10 digits.', 'Revise su número de teléfono. Debe tener 10 dígitos.')} data-missing={L('Please fill in the boxes marked in red.', 'Por favor llene los campos marcados en rojo.')}>
+        <input type="hidden" name="form-name" value="cleaner-application" />
+        <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
         <input type="hidden" name="language" value={L('English', 'Spanish')} />
         <div class="f2">
           <label>{L('Your name', 'Su nombre')}<input id="c-name" name="name" autocomplete="name" required /></label>
@@ -185,10 +187,11 @@ const YEARS = [['Less than 1 year', 'Menos de 1 año'], ['1 to 3 years', 'De 1 a
 </Base>
 
 <script>
-  // MOCKUP: checks the form and shows the thank-you message, but sends nothing yet.
+  // Sends to Netlify Forms (form name: cleaner-application). Applications show in Netlify > Forms.
   const form = document.querySelector<HTMLFormElement>('#cleaner-form')!;
   const err = document.querySelector<HTMLElement>('#c-err')!;
-  form.addEventListener('submit', (e) => {
+  const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const bad = [...form.querySelectorAll<HTMLInputElement>('[required]')].filter((f) => {
       const no = !f.value.trim() || (f.type === 'tel' && f.value.replace(/\D/g, '').length < 10);
@@ -199,6 +202,23 @@ const YEARS = [['Less than 1 year', 'Menos de 1 año'], ['1 to 3 years', 'De 1 a
     if (bad.length) {
       err.textContent = bad[0].type === 'tel' && bad[0].value ? form.dataset.phone! : form.dataset.missing!;
       bad[0].focus();
+      return;
+    }
+    btn.disabled = true;
+    try {
+      // Netlify reads one value per name, so ticked boxes are joined into one.
+      const data = new FormData(form);
+      for (const n of ['days', 'has']) data.set(n, data.getAll(n).join(', '));
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      err.textContent = form.dataset.failed!;
+      err.hidden = false;
+      btn.disabled = false;
       return;
     }
     form.reset();

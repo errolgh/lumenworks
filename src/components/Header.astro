@@ -15,10 +15,10 @@ const p = enPath === '/' ? '' : home;
     <span>{careers ? L('Now hiring house cleaners in Durham and the Triangle.', 'Buscamos personal de limpieza en Durham y el Triángulo.') : L(`Home cleaning in Durham and the Triangle. ${SITE.hours}.`, `Limpieza de casas en Durham y el Triángulo. ${SITE.hoursEs}.`)}</span>
     <div class="util-r">
       <a href={SITE.smsHref}><span class="wide">{L('Call or text', 'Llame o mande un texto:')} </span>{SITE.phone}</a>
-      <nav class="lang" aria-label={L('Language', 'Idioma')}>
-        <a href={enPath} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}><Flag country="us" />EN</a>
-        <a href={'/es' + enPath} lang="es" hreflang="es" aria-label="Español" aria-current={lang === 'es' ? 'true' : undefined}><Flag country="es" />ES</a>
-      </nav>
+      {/* One button: the language you'd switch to, same page. */}
+      {lang === 'es'
+        ? <a class="lang" href={enPath} lang="en" hreflang="en" aria-label="EN, view this page in English"><Flag country="us" />EN</a>
+        : <a class="lang" href={'/es' + enPath} lang="es" hreflang="es" aria-label="ES, ver esta página en español"><Flag country="es" />ES</a>}
     </div>
   </div>
 </div>
@@ -50,10 +50,8 @@ const p = enPath === '/' ? '' : home;
   .util-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
   .util a { text-decoration: none; color: #fff; font-weight: 600; }
   .util-r { display: flex; align-items: center; gap: .5rem 1.5rem; }
-  .lang { display: flex; }
-  .util .lang a { display: flex; align-items: center; gap: .4rem; padding: .1rem .7rem; font-weight: 500; color: #B9C5DE; }
-  .util .lang a + a { border-left: 1px solid rgba(255,255,255,.3); padding-right: 0; }
-  .util .lang a[aria-current] { color: var(--amber); font-weight: 700; }
+  .util .lang { display: flex; align-items: center; gap: .4rem; padding: .15rem .65rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+  .util .lang:hover { border-color: var(--amber); color: var(--amber); }
   .hdr { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .hdr-in { display: flex; align-items: center; gap: 2rem; padding: 1rem 0; }
   .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
@@ -70,7 +68,7 @@ const p = enPath === '/' ? '' : home;
   @media (max-width: 640px) {
     .util-in > span { display: none; }
     .util-r { flex: 1; justify-content: space-between; }
-    .util .lang a { padding-block: .45rem; }
+    .util .lang { padding-block: .4rem; }
     .wide { display: none; }
     .hdr-in { padding: .75rem 0; }
     .brand-name { font-size: 1.5rem; }

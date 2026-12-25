@@ -49,10 +49,10 @@ export const SERVICES: { id: string; name: string; blurb: string; svc: Svc; incl
   },
   {
     id: 'turn',
-    name: 'Rental and Airbnb turnovers',
-    blurb: 'For landlords, property managers and short-term rental hosts. Same move-out scope, priced for repeat clients, with photos and damage notes after every turn.',
+    name: 'Rental turnovers',
+    blurb: 'For landlords and property managers, between tenants. Same move-out scope, priced for repeat clients, with photos and damage notes after every turn.',
     svc: 'turn',
-    includes: ['Move-out scope at a repeat-client rate', 'Photo report and damage notes', 'Invoiced after each turnover', 'Scheduled around your check-outs'],
+    includes: ['Move-out scope at a repeat-client rate', 'Photo report and damage notes', 'Invoiced after each turnover', 'Scheduled between leases'],
   },
   {
     id: 'recurring',
@@ -77,7 +77,7 @@ export const EXTRAS = [
 
 export const FEES = {
   areaFee: 20, // Chapel Hill, Morrisville, Cary
-  rushFee: 35, // under 48 hours notice
+  rushFee: 35, // under 48 hours notice (Airbnb flips: under 24)
   reservationFee: 50, // applied toward the cleaning
   minimum: 150,
 };

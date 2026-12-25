@@ -4,12 +4,12 @@ import PromoNote from '../components/PromoNote.astro';
 import { tr, to, type Lang } from '../data/i18n';
 import { FEES } from '../data/site';
 import { PAGES } from '../data/pages';
-import { price, HOMES } from '../data/pricing';
+import { price, HOMES, STUDIO } from '../data/pricing';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 const L = tr(lang);
 const one = HOMES[0].home;
-const move = price('move', one), deep = price('deep', one), turn = price('turn', one);
+const move = price('move', one), deep = price('deep', one), turn = price('turn', one), flip = price('flip', STUDIO);
 const up = L([
   ['Size', 'Bedrooms, bathrooms, stairs and square footage. A bathroom adds more than a bedroom because there is more to scrub.'],
   ['Condition', 'Heavy grease in the oven, soap scum or years of dust take longer. Photos with your request help us get the number right the first time.'],
@@ -28,7 +28,7 @@ const up = L([
 const options = [
   { n: L('Move-out clean', 'Limpieza de mudanza'), p: move, d: L('Empty home, with the inside of the oven, fridge, cabinets and closets.', 'Casa vacía, con el interior del horno, refrigerador, gabinetes y clósets.'), path: PAGES.move.path },
   { n: L('Deep clean', 'Limpieza profunda'), p: deep, d: L('Skips the inside of the appliances and cabinets. Fits when the lease only asks for a clean home, or people still live there.', 'Sin el interior de electrodomésticos y gabinetes. Sirve si el contrato solo pide la casa limpia, o si todavía vive gente ahí.'), path: PAGES.deep.path },
-  { n: L('Rental turnover', 'Entre inquilinos'), p: turn, d: L('The move-out checklist at the rate for landlords, managers and hosts who book again and again.', 'La lista de mudanza con el precio para dueños, administradores y anfitriones que reservan seguido.'), path: PAGES.turn.path },
+  { n: L('Rental turnover', 'Entre inquilinos'), p: turn, d: L('The move-out checklist at the rate for landlords and managers who book again and again.', 'La lista de mudanza con el precio para dueños y administradores que reservan seguido.'), path: PAGES.turn.path },
 ];
 const faq = L<[string, string][]>([
   ['Is the oven or fridge extra?', 'No. In a move-out clean, the inside of the oven, fridge, freezer, cabinets and drawers is part of the price.'],
@@ -62,6 +62,7 @@ const faq = L<[string, string][]>([
       <ul class="opts">
         {options.map((o) => <li><div><h3><a href={to(lang, o.path)}>{o.n}</a></h3><p>{o.d}</p></div><span class="o-price"><small>{L('from', 'desde')}</small> ${o.p}</span></li>)}
       </ul>
+      <p class="svc-fine">{L(<Fragment>Airbnb host? A flip between guests is a different clean, from ${flip} for a studio with laundry included. <a class="svc-more" href={PAGES.turn.path + '#airbnb'}>See Airbnb flips</a></Fragment>, <Fragment>¿Tiene un Airbnb? La limpieza entre huéspedes es otro servicio, desde ${flip} para un estudio con lavado de ropa incluido. <a class="svc-more" href={'/es' + PAGES.turn.path + '#airbnb'}>Vea la limpieza entre huéspedes</a></Fragment>)}</p>
     </div>
   </section>
 

@@ -4,6 +4,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import { tr, to, type Lang } from '../data/i18n';
 import { FEES } from '../data/site';
 import { PAGES } from '../data/pages';
+import { price, HOMES, STUDIO } from '../data/pricing';
 import { BEFORE_AFTER } from '../data/photos';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -16,36 +17,58 @@ const lists = L([
   { h: 'En la propiedad', items: ['Horno, refrigerador y congelador, por dentro y por fuera', 'Interior de todos los gabinetes y cajones', 'Clósets, repisas y rieles de ventanas', 'Baños tallados, juntas y llaves a detalle', 'Zócalos, puertas, apagadores, rejillas, lámparas y ventiladores', 'Todos los pisos aspirados y trapeados'] },
   { h: 'Para usted', items: ['Fotos de antes y después de cada cuarto', 'Notas sobre lo que esté dañado, roto u olvidado', 'Un texto al llegar y al cerrar', 'Una factura por cada limpieza, con tarjeta o cuenta de banco'] },
 ]);
+const flipLists = L([
+  { h: 'The reset', items: ['Kitchen reset: counters, sink, stovetop and dishes put away', 'Bathrooms scrubbed and sanitized', 'Dusting, all floors vacuumed and mopped, trash out', 'Photos and a damage note before we leave'] },
+  { h: 'Beds, laundry and supplies', items: ['Beds stripped and remade with your spare set', 'Used linens and towels washed, dried and folded', 'Fresh towels set out', 'Restocking from your own supplies'] },
+], [
+  { h: 'La limpieza', items: ['Cocina lista: cubiertas, fregadero, estufa y trastes en su lugar', 'Baños tallados y desinfectados', 'Polvo, todos los pisos aspirados y trapeados, basura afuera', 'Fotos y una nota de daños antes de irnos'] },
+  { h: 'Camas, ropa y artículos', items: ['Camas tendidas con su juego de repuesto', 'Sábanas y toallas usadas lavadas, secas y dobladas', 'Toallas limpias en su lugar', 'Reposición con los artículos que usted deja'] },
+]);
 const faq = L<[string, string][]>([
-  ['Can you do a same-day turnover between guests?', 'Sometimes. It depends on the size of the place and who is free that day, so ask us before you count on it. Sending your calendar early gives you the best chance.'],
-  ['Why does a turnover cost less than a move-out clean?', 'It is the same checklist. The lower rate is for landlords, managers and hosts who send us units again and again.'],
-  ['Does the new customer offer apply?', 'No. Turnovers already have the lower rate.'],
+  ['Can you do a same-day flip between guests?', `Sometimes. It depends on the size of the place and who is free that day, so ask us before you count on it. Sending your calendar early gives you the best chance. Flips booked less than 24 hours ahead have a $${FEES.rushFee} rush fee.`],
+  ['What if my Airbnb has no washer and dryer?', 'Tell us when you ask for the estimate. We leave the laundry out, bag the used linens for you, and the price goes down.'],
+  ['Why does a rental turnover cost less than a move-out clean?', 'It is the same checklist. The lower rate is for landlords and managers who send us units again and again.'],
+  ['Does the new customer offer apply?', 'No. It is not valid on rental turnovers or Airbnb flips.'],
   ['Do you have your own checklist, or can I send mine?', 'Both work. We follow ours by default. If you have a list for your unit, send it along and we will tell you what is covered and what would be an add-on.'],
   ['How do you get in?', `By lockbox, smart lock code or a key from your office. Text the code the day before. If we cannot get in within 20 minutes, the $${FEES.reservationFee} reservation fee is kept, so check that the last tenant or guest is really out.`],
 ], [
-  ['¿Pueden limpiar el mismo día entre huéspedes?', 'A veces. Depende del tamaño y de quién esté disponible ese día, así que pregúntenos antes de contar con eso. Mandar su calendario con tiempo ayuda mucho.'],
-  ['¿Por qué cuesta menos que una limpieza de mudanza?', 'Es la misma lista. El precio más bajo es para dueños, administradores y anfitriones que nos mandan propiedades seguido.'],
-  ['¿Aplica la oferta para clientes nuevos?', 'No. Estas limpiezas ya tienen el precio más bajo.'],
+  ['¿Pueden limpiar el mismo día entre huéspedes?', `A veces. Depende del tamaño y de quién esté disponible ese día, así que pregúntenos antes de contar con eso. Mandar su calendario con tiempo ayuda mucho. Con menos de 24 horas, hay un cargo por urgencia de $${FEES.rushFee}.`],
+  ['¿Y si mi Airbnb no tiene lavadora y secadora?', 'Díganos cuando pida el estimado. No incluimos el lavado, le dejamos la ropa usada en bolsas y el precio baja.'],
+  ['¿Por qué la limpieza entre inquilinos cuesta menos que una de mudanza?', 'Es la misma lista. El precio más bajo es para dueños y administradores que nos mandan propiedades seguido.'],
+  ['¿Aplica la oferta para clientes nuevos?', 'No. No es válida para la limpieza entre inquilinos ni entre huéspedes.'],
   ['¿Usan su lista o les mando la mía?', 'Las dos opciones funcionan. Normalmente seguimos la nuestra. Si tiene una lista para su propiedad, mándela y le decimos qué está incluido y qué sería un extra.'],
   ['¿Cómo entran?', `Con una caja para llaves, el código de la puerta o una llave de su oficina. Mande el código por texto el día antes. Si no podemos entrar en 20 minutos, el cargo de reserva de $${FEES.reservationFee} se queda, así que confirme que el inquilino o huésped ya salió.`],
 ]);
 ---
 <ServicePage lang={lang} id="turn" faq={faq}
-  title={L('Rental & Airbnb Turnover Cleaning, Durham | LumenWorks Cleaning', 'Limpieza de rentas y Airbnb en Durham | LumenWorks Cleaning')}
-  description={L('Turnover cleaning for landlords, property managers and Airbnb hosts in Durham and the Triangle. Full move-out checklist, photos of every room and damage notes.', 'Limpieza entre inquilinos y huéspedes para dueños, administradores y anfitriones de Airbnb en Durham. Lista completa, fotos de cada cuarto y notas de daños.')}
-  h1={L('Rental and Airbnb turnover cleaning in Durham', 'Limpieza de rentas y Airbnb en Durham')}
-  lede={L('One tenant leaves, the next one is waiting. We clean the unit, photograph every room and tell you what is broken, so you can list it or hand over the keys without driving there first.', 'Un inquilino sale y el siguiente ya espera. Limpiamos la propiedad, tomamos fotos de cada cuarto y le decimos qué está roto, para que pueda anunciarla o entregar llaves sin tener que ir primero.')}
+  fromPrices={[
+    { price: price('turn', HOMES[0].home), label: L('between tenants, 1 bedroom, 1 bath', 'entre inquilinos, 1 recámara y 1 baño') },
+    { price: price('flip', STUDIO), label: L('per Airbnb flip, studio, laundry included', 'entre huéspedes, estudio, con lavado de ropa') },
+  ]}
+  title={L('Rental Turnover & Airbnb Cleaning, Durham | LumenWorks Cleaning', 'Limpieza de rentas y Airbnb en Durham | LumenWorks Cleaning')}
+  description={L('Rental turnovers for landlords and property managers, and Airbnb flips with laundry included, in Durham and the Triangle. Photos and damage notes every time.', 'Limpieza entre inquilinos para dueños y administradores, y entre huéspedes de Airbnb con lavado de ropa incluido, en Durham. Fotos y notas de daños cada vez.')}
+  h1={L('Rental turnover and Airbnb cleaning in Durham', 'Limpieza de rentas y Airbnb en Durham')}
+  lede={L('One tenant or guest leaves, the next one is waiting. We clean the unit, take photos and tell you what is broken, so you can hand it over without driving there first.', 'Un inquilino o huésped sale y el siguiente ya espera. Limpiamos la propiedad, tomamos fotos y le decimos qué está roto, para que pueda entregarla sin tener que ir primero.')}
 >
   <BeforeAfter slot="art" before={pair.before} after={pair.after} caption={L(pair.caption, pair.captionEs)} lang={lang} />
 
   <section class="svc-band">
     <div class="wrap">
-      <h2>{L('What you get each time', 'Qué recibe cada vez')}</h2>
+      <h2>{L('Between tenants', 'Entre inquilinos')}</h2>
       <div class="rooms">{lists.map((r) => <div><h3>{r.h}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
     </div>
   </section>
 
-  <section>
+  <section id="airbnb">
+    <div class="wrap">
+      <h2>{L('Airbnb flips', 'Entre huéspedes de Airbnb')}</h2>
+      <p class="svc-intro">{L('Every flip includes a full reset, beds remade with your spare set, wash, dry and fold of the used linens and towels, restocking from your own supplies, and photos with a damage note before we leave.', 'Cada visita incluye la limpieza completa, camas tendidas con su juego de repuesto, lavado, secado y doblado de las sábanas y toallas usadas, reposición con sus propios artículos, y fotos con una nota de daños antes de irnos.')}</p>
+      <div class="rooms">{flipLists.map((r) => <div><h3>{r.h}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+      <p class="svc-fine">{L('Laundry is included. We use the washer and dryer in your unit, so please keep one spare set of linens and towels for each bed.', 'El lavado de ropa está incluido. Usamos la lavadora y secadora de su propiedad, así que tenga por favor un juego extra de sábanas y toallas por cada cama.')}</p>
+    </div>
+  </section>
+
+  <section class="svc-band">
     <div class="wrap">
       <h2>{L('How it works for you', 'Cómo funciona para usted')}</h2>
       <div class="notes">
@@ -53,7 +76,7 @@ const faq = L<[string, string][]>([
         <div><h3>{L('Property managers', 'Administradores')}</h3><p>{L('Send units as they come up. Each one gets its own photos, notes and invoice, so it is easy to match to an owner or a unit.', 'Mande las unidades conforme se desocupen. Cada una tiene sus propias fotos, notas y factura, fáciles de relacionar con el dueño o la unidad.')}</p></div>
         <div><h3>{L('Airbnb and short-term hosts', 'Anfitriones de Airbnb')}</h3><p>{L('Share your check-out dates and we schedule around them. Weekends are available. Damage notes reach you while there is still time to act on them.', 'Comparta sus fechas de salida y nos organizamos con ellas. Hay citas en fines de semana. Las notas de daños le llegan cuando todavía hay tiempo de hacer algo.')}</p></div>
       </div>
-      <p class="svc-fine">{L(`A $${FEES.reservationFee} reservation fee holds the date and comes off that turnover's invoice. Durham and RTP have no travel fee. Chapel Hill, Morrisville and Cary add $${FEES.areaFee}.`, `Un cargo de reserva de $${FEES.reservationFee} aparta la fecha y se descuenta de esa factura. Durham y RTP no tienen cargo por viaje. Chapel Hill, Morrisville y Cary suman $${FEES.areaFee}.`)}</p>
+      <p class="svc-fine">{L(`A $${FEES.reservationFee} reservation fee holds the date and comes off that visit's invoice. Durham and RTP have no travel fee. Chapel Hill, Morrisville and Cary add $${FEES.areaFee}.`, `Un cargo de reserva de $${FEES.reservationFee} aparta la fecha y se descuenta de esa factura. Durham y RTP no tienen cargo por viaje. Chapel Hill, Morrisville y Cary suman $${FEES.areaFee}.`)}</p>
       <p class="svc-fine"><a class="svc-more" href={to(lang, PAGES.move.path)}>{L('Moving out of your own home? See move-out cleaning', '¿Se muda de su propia casa? Vea la limpieza de mudanza')}</a></p>
     </div>
   </section>

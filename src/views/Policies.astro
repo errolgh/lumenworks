@@ -18,7 +18,7 @@ const money = (n: number) => '$' + n;
 
       <h2>Reservas</h2>
       <ul>
-        <li>Clientes nuevos: por favor reserven al menos 48 horas antes. Si necesita una fecha más pronto y tenemos espacio, hay un cargo por urgencia de {money(FEES.rushFee)}.</li>
+        <li>Clientes nuevos: por favor reserven al menos 48 horas antes. Si necesita una fecha más pronto y tenemos espacio, hay un cargo por urgencia de {money(FEES.rushFee)}. En la limpieza entre huéspedes (Airbnb), ese cargo solo aplica con menos de 24 horas.</li>
         <li>Un cargo de reserva de {money(FEES.reservationFee)} aparta su fecha. No es un cobro extra: se aplica a su limpieza y se descuenta del total.</li>
         <li>Su precio se basa en los detalles y las fotos que nos manda. Si la casa está en peor estado de lo que se veía, le mandamos un nuevo precio por texto antes de empezar, y usted decide.</li>
         <li>Los estimados valen por 14 días.</li>
@@ -54,7 +54,7 @@ const money = (n: number) => '$' + n;
 
       <h2>Booking</h2>
       <ul>
-        <li>New customers please book at least 48 hours ahead. If you need a sooner date and we have an opening, there is a {money(FEES.rushFee)} rush fee.</li>
+        <li>New customers please book at least 48 hours ahead. If you need a sooner date and we have an opening, there is a {money(FEES.rushFee)} rush fee. For Airbnb flips, the rush fee only applies inside 24 hours.</li>
         <li>A {money(FEES.reservationFee)} reservation fee holds your date. It is not an extra charge: it is applied toward your cleaning and comes off your total.</li>
         <li>Your price is based on the details and photos you send. If the home is in heavier condition than shown, we text you a revised price before starting, and you decide.</li>
         <li>Estimates are good for 14 days.</li>

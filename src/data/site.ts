@@ -15,8 +15,9 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=61597212695873',
   nextdoor: 'https://nextdoor.com/page/lumenworks-durham-nc/',
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
-  hours: 'Evenings and weekends',
-  hoursEs: 'Tardes y fines de semana',
+  // When customers can reach us (same as the Google listing), not when cleaners are free.
+  hours: 'Open every day, 8 AM to 8 PM',
+  hoursEs: 'Abierto todos los días, de 8 a. m. a 8 p. m',
   // IRS 1099-NEC reporting amount for 2027 (Rev. Proc. 2026-35). Changes every year.
   taxFormAmount: '$2,100',
   // Meta Pixel ID from Events Manager (a number). Empty = no Pixel on the site.

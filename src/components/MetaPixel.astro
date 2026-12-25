@@ -1,13 +1,23 @@
 ---
 // Meta Pixel for Facebook/Instagram retargeting and ad measurement.
 // Renders nothing until SITE.metaPixelId is set.
-// Events: PageView on every page, Lead on quote-form clicks, Contact on call/text/email clicks.
+// Events: PageView on every page, EstimateStart (custom) when someone taps through to the Tally form,
+// Contact on call/text/email clicks, and Lead only on /thanks/, where Tally sends people after they submit.
+// Tally's redirect is https://getlumenworks.com/thanks/?id=<Submission ID>. No id, or an id seen before = no Lead,
+// so opening or refreshing the page never counts twice.
 import { SITE } from '../data/site';
+interface Props { lead?: boolean }
+const { lead = false } = Astro.props;
 const id = SITE.metaPixelId;
 ---
 {id && (
   <>
-    <script is:inline define:vars={{ id, quote: SITE.quoteUrl }}>
+    <script is:inline define:vars={{ id, quote: SITE.quoteUrl, lead }}>
+      var sub = '';
+      if (lead) {
+        sub = new URLSearchParams(location.search).get('id') || '';
+        if (sub) history.replaceState(null, '', location.pathname); // keep the form ID out of what Meta sees
+      }
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
       n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -15,11 +25,16 @@ const id = SITE.metaPixelId;
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', id);
       fbq('track', 'PageView');
+      if (sub) {
+        var seen = null;
+        try { seen = localStorage.getItem('lwLead'); localStorage.setItem('lwLead', sub); } catch (e) {}
+        if (seen !== sub) fbq('track', 'Lead', { content_name: 'Estimate form' });
+      }
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('a[href]');
         if (!a) return;
         var h = a.getAttribute('href') || '';
-        if (h.indexOf(quote) === 0) fbq('track', 'Lead', { content_name: 'Quote form' });
+        if (h.indexOf(quote) === 0) fbq('trackCustom', 'EstimateStart');
         else if (/^(tel|sms|mailto):/.test(h)) fbq('track', 'Contact', { content_name: h.split(':')[0] });
       });
     </script>

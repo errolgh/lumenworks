@@ -12,8 +12,9 @@ import { getImage } from 'astro:assets';
 
 // careers: hiring pages. Swaps the customer buttons for Apply and leaves the ad pixel off,
 // so job seekers don't end up in the customer retargeting audience.
-interface Props { title: string; description: string; schema?: boolean; careers?: boolean; lang?: Lang }
-const { title, description, schema = false, careers = false, lang = 'en' } = Astro.props;
+// thanks: the page Tally sends people to after the estimate form. Counts the ad lead and stays out of Google.
+interface Props { title: string; description: string; schema?: boolean; careers?: boolean; thanks?: boolean; lang?: Lang }
+const { title, description, schema = false, careers = false, thanks = false, lang = 'en' } = Astro.props;
 const L = tr(lang);
 // The same page in each language, for the switch and for Google.
 const enPath = Astro.url.pathname.replace(/^\/es(?=\/)/, '');
@@ -43,6 +44,7 @@ const ld = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {thanks && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={alt.en} />
     <link rel="alternate" hreflang="es" href={alt.es} />
@@ -60,7 +62,13 @@ const ld = {
     <meta property="og:image" content={new URL(og.src, SITE.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
-    {!careers && <MetaPixel />}
+    {thanks && lang === 'en' && (
+      <script is:inline>
+        // Tally has one redirect address, so people who opened the form from a Spanish page hop to the Spanish thank-you.
+        try { if (location.search.indexOf('id=') > 0 && localStorage.getItem('lwLang') === 'es') { window.stop(); location.replace('/es/thanks/' + location.search); } } catch (e) {}
+      </script>
+    )}
+    {!careers && <MetaPixel lead={thanks} />}
   </head>
   <body>
     <a class="skip" href="#main">{L('Skip to content', 'Ir al contenido')}</a>
@@ -85,5 +93,12 @@ const ld = {
       }
     </script>
     <Footer lang={lang} />
+    <script is:inline define:vars={{ quote: SITE.quoteUrl, lang }}>
+      // Remember the language used when opening the estimate form, for the thank-you page.
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (a && a.getAttribute('href').indexOf(quote) === 0) try { localStorage.setItem('lwLang', lang); } catch (e) {}
+      });
+    </script>
   </body>
 </html>

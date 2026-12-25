@@ -1,0 +1,26 @@
+---
+// Where Tally sends people after the estimate form. Keep it true to what the auto-estimate script does.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { tr, to, type Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+---
+<Base thanks lang={lang}
+  title={L('Thanks, your estimate is on its way | LumenWorks', 'Gracias, su estimado va en camino | LumenWorks')}
+  description={L('We got your details.', 'Recibimos sus datos.')}>
+  <section><div class="wrap" style="max-width:640px;text-align:center">
+    <h1>{L('Thanks! Your estimate is on its way.', '¡Gracias! Su estimado va en camino.')}</h1>
+    <p class="lede" style="margin-inline:auto">{L(
+      `Check your email in the next few minutes, and your spam folder if you don't see it. If your home needs a closer look, we'll text you a price instead.`,
+      `Revise su correo en los próximos minutos, y la carpeta de spam si no lo ve. El correo llega en inglés. Si su casa necesita una revisión más detallada, le mandamos el precio por texto.`)}</p>
+    <p class="lede" style="margin-inline:auto">{L(
+      `Want to move faster? Text us a few photos of your kitchen, a bathroom and your living room.`,
+      `¿Quiere avanzar más rápido? Mándenos por texto unas fotos de su cocina, un baño y la sala.`)}</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+      <a class="btn btn-amber" href={SITE.smsHref}>{L(`Text photos to ${SITE.phone}`, `Mandar fotos al ${SITE.phone}`)}</a>
+      <a class="btn btn-navy" href={to(lang, '/')}>{L('Back to home', 'Volver al inicio')}</a>
+    </div>
+  </div></section>
+</Base>

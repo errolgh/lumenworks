@@ -1,0 +1,67 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import PromoNote from '../components/PromoNote.astro';
+import { tr, to, type Lang } from '../data/i18n';
+import { FEES } from '../data/site';
+import { PAGES } from '../data/pages';
+import { BEFORE_AFTER } from '../data/photos';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const pair = BEFORE_AFTER[0];
+const rooms = L([
+  { h: 'Kitchen', items: ['Inside the oven, with the racks', 'Inside the fridge and freezer, with the shelves out', 'Inside every cabinet and drawer', 'Stovetop, range hood and filter', 'Microwave, inside and out', 'Counters, backsplash, sink and faucet'] },
+  { h: 'Bathrooms', items: ['Tub and shower scrubbed, grout and fixtures detailed', 'Toilet inside, outside, base and behind', 'Inside the vanity and medicine cabinet', 'Mirror, vent cover and light fixture'] },
+  { h: 'Bedrooms and closets', items: ['Closet shelves, rods and floors', 'Window sills and tracks', 'Light fixtures and ceiling fans', 'Baseboards, doors and frames wiped by hand'] },
+  { h: 'Living areas, halls and stairs', items: ['Doors, light switches and vents', 'Glass and mirrors', 'Stair rails and spindles', 'All floors vacuumed and mopped'] },
+], [
+  { h: 'Cocina', items: ['Interior del horno, con las parrillas', 'Interior del refrigerador y congelador, sacando las repisas', 'Interior de todos los gabinetes y cajones', 'Estufa, campana y filtro', 'Microondas, por dentro y por fuera', 'Cubiertas, pared de la cocina, fregadero y llave'] },
+  { h: 'Baños', items: ['Tina y regadera talladas, juntas y llaves a detalle', 'Inodoro por dentro, por fuera, la base y atrás', 'Interior del mueble del lavabo y del botiquín', 'Espejo, rejilla y lámpara'] },
+  { h: 'Recámaras y clósets', items: ['Repisas, tubos y piso del clóset', 'Repisas y rieles de las ventanas', 'Lámparas y ventiladores de techo', 'Zócalos, puertas y marcos limpiados a mano'] },
+  { h: 'Sala, pasillos y escaleras', items: ['Puertas, apagadores y rejillas', 'Vidrios y espejos', 'Barandales de la escalera', 'Todos los pisos aspirados y trapeados'] },
+]);
+const faq = L<[string, string][]>([
+  ['Will this get my security deposit back?', 'That decision is your landlord\'s, so no cleaner can promise it. What you get is an empty home cleaned to a written checklist, plus before and after photos of every room to back you up.'],
+  ['Does everything have to be out first?', 'Yes, this price is for an empty home. We need to reach the closets, cabinets and floors. If a few things are staying, tell us and we will work around them.'],
+  ['Can you clean before I move in?', 'Yes. It is the same clean and the same price. The best time is after you have the keys and before the truck arrives.'],
+  ['Do you shampoo carpets?', 'No, we vacuum them. Some leases ask for a carpet shampoo with a receipt, so check yours and book that separately, after our clean.'],
+  ['I moved already. Do I need to be there?', 'No. Leave a key, a lockbox or a door code. Send codes by text the day before, not on the form. The photos and the invoice come to you wherever you are.'],
+], [
+  ['¿Con esto me devuelven mi depósito de garantía?', 'Esa decisión es del dueño, así que nadie que limpie se lo puede prometer. Lo que usted recibe es una casa vacía limpiada con una lista escrita, y fotos de antes y después de cada cuarto que lo respaldan.'],
+  ['¿Tiene que estar todo afuera?', 'Sí, este precio es para una casa vacía. Necesitamos llegar a los clósets, gabinetes y pisos. Si se quedan algunas cosas, díganos y limpiamos alrededor.'],
+  ['¿Pueden limpiar antes de que me mude a la casa nueva?', 'Sí. Es la misma limpieza y el mismo precio. El mejor momento es cuando ya tiene las llaves y antes de que llegue el camión.'],
+  ['¿Lavan alfombras con champú?', 'No, las aspiramos. Algunos contratos piden lavado de alfombra con recibo, así que revise el suyo y resérvelo por separado, después de nuestra limpieza.'],
+  ['Ya me mudé. ¿Tengo que estar ahí?', 'No. Deje una llave, una caja para llaves o un código. Mande los códigos por texto el día antes, no en el formulario. Las fotos y la factura le llegan donde esté.'],
+]);
+---
+<ServicePage lang={lang} id="move" faq={faq}
+  title={L('Move-Out Cleaning in Durham, NC | LumenWorks Cleaning', 'Limpieza de mudanza en Durham, NC | LumenWorks Cleaning')}
+  description={L('Move-out and move-in cleaning in Durham, Chapel Hill, RTP, Morrisville and Cary. Inside the oven, fridge and cabinets is included, and you get before and after photos.', 'Limpieza de mudanza en Durham, Chapel Hill, RTP, Morrisville y Cary. Incluye el interior del horno, refrigerador y gabinetes, con fotos de antes y después.')}
+  h1={L('Move-out cleaning in Durham', 'Limpieza de mudanza en Durham')}
+  lede={L('You are packing, returning keys and starting over somewhere else. We clean the empty place behind you, inside the oven, fridge and cabinets too, and send photos of every room.', 'Usted está empacando, entregando llaves y empezando en otro lugar. Nosotros limpiamos la casa vacía, también por dentro del horno, el refrigerador y los gabinetes, y le mandamos fotos de cada cuarto.')}
+>
+  <BeforeAfter slot="art" before={pair.before} after={pair.after} caption={L(pair.caption, pair.captionEs)} lang={lang} />
+
+  <section class="svc-band">
+    <div class="wrap">
+      <h2>{L('What a move-out clean includes', 'Qué incluye')}</h2>
+      <p class="svc-intro">{L('Everything below is in the price. You do not have to add the oven or the fridge.', 'Todo lo de esta lista está en el precio. No tiene que agregar el horno ni el refrigerador.')}</p>
+      <div class="rooms">{rooms.map((r) => <div><h3>{r.h}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+      <p class="svc-fine">{L('You can add interior windows, detailed blinds, wall spot-washing, a garage sweep, and a patio or balcony.', 'Puede agregar ventanas por dentro, persianas a detalle, manchas en las paredes, barrido del garaje y patio o balcón.')}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{L('When to book it', 'Cuándo reservar')}</h2>
+      <div class="notes">
+        <div><h3>{L('After the movers, before the walkthrough', 'Después de la mudanza, antes de la inspección')}</h3><p>{L('The day after the truck leaves is ideal. If you can, keep a day between our clean and the walkthrough so there is time to fix anything you notice.', 'El día después de que se va el camión es ideal. Si puede, deje un día entre la limpieza y la inspección para tener tiempo de arreglar cualquier detalle.')}</p></div>
+        <div><h3>{L('While the power and water are still on', 'Mientras haya luz y agua')}</h3><p>{L('We need both to clean. If you are closing your accounts, set the shutoff for after our visit.', 'Necesitamos las dos cosas para limpiar. Si va a cancelar los servicios, ponga la fecha de corte después de nuestra visita.')}</p></div>
+        <div><h3>{L('At least 48 hours ahead', 'Al menos 48 horas antes')}</h3><p>{L(`The end of the month is when most leases end, so book early if yours does too. Inside 48 hours, if we have an opening, there is a $${FEES.rushFee} rush fee.`, `La mayoría de los contratos termina a fin de mes, así que reserve pronto si el suyo también. Con menos de 48 horas, si tenemos espacio, hay un cargo por urgencia de $${FEES.rushFee}.`)}</p></div>
+      </div>
+      <PromoNote lang={lang} />
+      <p class="svc-fine"><a class="svc-more" href={to(lang, PAGES.cost.path)}>{L('See what move-out cleaning costs and what changes the price', 'Vea cuánto cuesta y qué cambia el precio')}</a></p>
+    </div>
+  </section>
+</ServicePage>

@@ -17,13 +17,15 @@ interface Props { title: string; description: string; schema?: boolean; careers?
 const { title, description, schema = false, careers = false, thanks = false, lang = 'en' } = Astro.props;
 const L = tr(lang);
 // The same page in each language, for the switch and for Google.
-const enPath = Astro.url.pathname.replace(/^\/es(?=\/)/, '');
+// The 404 page has no Spanish copy, so its switch goes to the homepage.
+const enPath = Astro.url.pathname.startsWith('/404') ? '/' : Astro.url.pathname.replace(/^\/es(?=\/)/, '');
 const alt = { en: new URL(enPath, SITE.url).href, es: new URL('/es' + enPath, SITE.url).href };
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const og = await getImage({ src: ogImage, format: 'png', width: 1200 });
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
+  '@id': SITE.url + '/#business',
   additionalType: 'https://www.productontology.org/id/Maid_service',
   name: SITE.name,
   description,
@@ -34,7 +36,9 @@ const ld = {
   image: new URL(og.src, SITE.url).href,
   priceRange: '$$',
   areaServed: SITE.areas.map((name) => ({ '@type': 'City', name: `${name}, NC` })),
-  sameAs: [SITE.facebook, SITE.nextdoor],
+  // Same hours as SITE.hours.
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '20:00' }],
+  sameAs: [SITE.facebook, SITE.instagram, SITE.nextdoor],
 };
 ---
 <!doctype html>

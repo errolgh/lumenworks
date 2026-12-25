@@ -1,0 +1,89 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import PromoNote from '../components/PromoNote.astro';
+import { tr, to, type Lang } from '../data/i18n';
+import { PAGES } from '../data/pages';
+import { BEFORE_AFTER } from '../data/photos';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const pair = BEFORE_AFTER[1];
+const rows = L([
+  ['Baseboards', 'Not included', 'Wiped by hand'],
+  ['Doors, frames and light switches', 'Not included', 'Wiped by hand'],
+  ['Vents and window sills', 'Not included', 'Wiped down'],
+  ['Cabinet fronts', 'Spots wiped', 'Every front wiped'],
+  ['Microwave', 'Outside', 'Inside and out'],
+  ['Tub, shower and tile', 'Scrubbed', 'Scrubbed, with grout and fixtures detailed'],
+  ['Inside oven, fridge and cabinets', 'Add it', 'Add it'],
+], [
+  ['Zócalos', 'No incluidos', 'Limpiados a mano'],
+  ['Puertas, marcos y apagadores', 'No incluidos', 'Limpiados a mano'],
+  ['Rejillas y repisas de ventanas', 'No incluidas', 'Limpiadas'],
+  ['Frentes de gabinetes', 'Solo manchas', 'Todos los frentes'],
+  ['Microondas', 'Por fuera', 'Por dentro y por fuera'],
+  ['Tina, regadera y azulejo', 'Tallados', 'Tallados, con juntas y llaves a detalle'],
+  ['Interior de horno, refrigerador y gabinetes', 'Se agrega', 'Se agrega'],
+]);
+const faq = L<[string, string][]>([
+  ['How do I know if I need a deep clean?', 'If it has been more than two months since the last professional cleaning, or there has never been one, start with a deep clean. If the home is kept up and just needs its normal cleaning, a standard clean is enough.'],
+  ['What if I book the wrong one?', 'If the home needs more than what you booked, we text you photos and your options before we do anything extra. You decide, and the price only changes with your OK.'],
+  ['Do I need to tidy up first?', 'Please pick up clothes, toys and dishes so we can reach the surfaces. The time you book then goes to scrubbing.'],
+  ['Can I get a deep clean while living there?', 'Yes, most are in lived-in homes. We work around your furniture. Pets are fine too, just mention them on the form.'],
+  ['What happens after the first one?', 'You can stop there, or keep it up with weekly, every two weeks or monthly visits at a lower price.'],
+], [
+  ['¿Cómo sé si necesito una limpieza profunda?', 'Si han pasado más de dos meses desde la última limpieza profesional, o nunca ha tenido una, empiece con la profunda. Si la casa está bien cuidada y solo necesita lo de siempre, basta con la estándar.'],
+  ['¿Y si reservo la que no era?', 'Si la casa necesita más de lo que reservó, le mandamos fotos y opciones por texto antes de hacer algo extra. Usted decide, y el precio solo cambia si nos da su OK.'],
+  ['¿Tengo que recoger antes?', 'Por favor recoja ropa, juguetes y platos para que podamos llegar a las superficies. Así el tiempo que reserva se usa para tallar.'],
+  ['¿Se puede hacer con la casa habitada?', 'Sí, casi todas son en casas donde vive gente. Trabajamos alrededor de sus muebles. Las mascotas no son problema, solo menciónelas en el formulario.'],
+  ['¿Qué pasa después de la primera?', 'Puede dejarlo ahí, o mantenerla con visitas cada semana, cada dos semanas o cada mes a un precio más bajo.'],
+]);
+---
+<ServicePage lang={lang} id="deep" faq={faq}
+  title={L('Deep Cleaning in Durham, NC | LumenWorks Cleaning', 'Limpieza profunda en Durham, NC | LumenWorks Cleaning')}
+  description={L('Deep house cleaning in Durham and the Triangle. Baseboards, doors, vents and grout done by hand, with before and after photos. See how it compares with a standard clean.', 'Limpieza profunda de casas en Durham y el Triángulo. Zócalos, puertas, rejillas y juntas a mano, con fotos de antes y después. Compárela con una limpieza estándar.')}
+  h1={L('Deep cleaning in Durham', 'Limpieza profunda en Durham')}
+  lede={L('This is the clean for a home that has slipped a little, or a lot. We do the work a weekly wipe-down skips: baseboards, door frames, vents, grout and the grease on the cabinet fronts.', 'Es la limpieza para una casa que se ha descuidado un poco, o mucho. Hacemos lo que no se alcanza cada semana: zócalos, marcos, rejillas, juntas del azulejo y la grasa en los gabinetes.')}
+>
+  <BeforeAfter slot="art" before={pair.before} after={pair.after} caption={L(pair.caption, pair.captionEs)} lang={lang} />
+
+  <section class="svc-band">
+    <div class="wrap">
+      <h2>{L('Deep clean or standard clean?', '¿Profunda o estándar?')}</h2>
+      <p class="svc-intro">{L('Both cover the kitchen, bathrooms, dusting, mirrors, trash and floors. This is what changes.', 'Las dos incluyen cocina, baños, polvo, espejos, basura y pisos. Esto es lo que cambia.')}</p>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">{L('Standard', 'Estándar')}</th><th scope="col">{L('Deep', 'Profunda')}</th></tr></thead>
+        <tbody>{rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-l={L('Standard', 'Estándar')}>{b}</td><td data-l={L('Deep', 'Profunda')}>{c}</td></tr>)}</tbody>
+      </table>
+      <p class="svc-fine">{L(<Fragment>Leaving an empty home? A <a href={PAGES.move.path}>move-out clean</a> already includes the inside of the oven, fridge and cabinets.</Fragment>, <Fragment>¿Va a dejar una casa vacía? La <a href={'/es' + PAGES.move.path}>limpieza de mudanza</a> ya incluye el interior del horno, refrigerador y gabinetes.</Fragment>)}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{L('Good times for one', 'Buenos momentos para hacerla')}</h2>
+      <div class="notes">
+        <div><h3>{L('Your first visit with us', 'Su primera visita con nosotros')}</h3><p>{L('Regular visits hold a clean home steady. They are too short to undo months of buildup, so we do that part once, up front.', 'Las visitas regulares mantienen una casa limpia. Son muy cortas para quitar meses de suciedad, así que eso se hace una vez, al principio.')}</p></div>
+        <div><h3>{L('Before people come over', 'Antes de recibir visitas')}</h3><p>{L('Holidays, a graduation weekend, in-laws. Book for a day or two before, so it is still fresh when they arrive.', 'Fiestas, un fin de semana de graduación, los suegros. Resérvela uno o dos días antes para que todo siga fresco cuando lleguen.')}</p></div>
+        <div><h3>{L('When life got busy', 'Cuando no hubo tiempo')}</h3><p>{L('A new baby, a long project at work, an illness. Send a few photos with your estimate request so we plan enough time.', 'Un bebé, mucho trabajo, una enfermedad. Mande unas fotos con su solicitud para que apartemos el tiempo necesario.')}</p></div>
+      </div>
+      <PromoNote lang={lang} />
+      <p class="svc-fine"><a class="svc-more" href={to(lang, PAGES.recurring.path)}>{L('Keep it that way with recurring cleaning', 'Manténgala así con limpieza regular')}</a></p>
+    </div>
+  </section>
+</ServicePage>
+<style>
+  .cmp { width: 100%; border-collapse: collapse; margin-top: 2.5rem; }
+  .cmp th, .cmp td { text-align: left; padding: .95rem 1.25rem .95rem 0; border-bottom: 1px solid #CFCABD; vertical-align: top; }
+  .cmp thead th { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+  .cmp tbody th { font-weight: 600; width: 38%; }
+  .cmp tbody td { color: var(--muted); width: 31%; }
+  .cmp tbody td:last-child { color: var(--navy); }
+  @media (max-width: 640px) {
+    .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .cmp tr { display: block; padding: 1rem 0; border-bottom: 1px solid #CFCABD; }
+    .cmp tbody th, .cmp tbody td { display: block; width: auto; border: 0; padding: .1rem 0; }
+    .cmp tbody td::before { content: attr(data-l) ': '; font-weight: 600; }
+  }
+</style>

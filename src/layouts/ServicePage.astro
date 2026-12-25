@@ -1,0 +1,141 @@
+---
+// Shared frame for the service pages: top section, the page's own sections (default slot), questions, links to
+// the other services and the estimate buttons. Each page writes its own copy; only the frame is shared.
+import Base from './Base.astro';
+import { SITE } from '../data/site';
+import { PAGES, type PageId } from '../data/pages';
+import { price, HOMES } from '../data/pricing';
+import { tr, to, type Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang; id: PageId; title: string; description: string;
+  h1: string; lede: string; faq: [string, string][]; showFrom?: boolean;
+}
+const { lang = 'en', id, title, description, h1, lede, faq, showFrom = true } = Astro.props;
+const L = tr(lang);
+const page = PAGES[id];
+const url = new URL(to(lang, page.path), SITE.url).href;
+const home = new URL(to(lang, '/'), SITE.url).href;
+const others = (Object.keys(PAGES) as PageId[]).filter((k) => k !== id);
+const hasArt = Astro.slots.has('art');
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service', name: L(page.en, page.es), serviceType: L(page.en, page.es), description, url,
+      provider: { '@type': 'HomeAndConstructionBusiness', '@id': SITE.url + '/#business', name: SITE.name, url: SITE.url, telephone: '+1-919-201-6167' },
+      areaServed: SITE.areas.map((name) => ({ '@type': 'City', name: `${name}, NC` })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: L('Home', 'Inicio'), item: home },
+        { '@type': 'ListItem', position: 2, name: L(page.en, page.es), item: url },
+      ],
+    },
+  ],
+};
+---
+<Base lang={lang} title={title} description={description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="top">
+    <div class:list={['wrap', 'top-in', { solo: !hasArt }]}>
+      <div class="top-copy">
+        <nav class="crumb" aria-label={L('You are here', 'Está aquí')}><a href={to(lang, '/')}>{L('Home', 'Inicio')}</a><span aria-hidden="true">/</span><span aria-current="page">{L(page.en, page.es)}</span></nav>
+        <h1>{h1}</h1>
+        <p class="lede">{lede}</p>
+        {showFrom && <p class="top-from"><small>{L('from', 'desde')}</small> ${price(page.svc, HOMES[0].home)} <span>{L('for a 1 bedroom, 1 bath home', 'para una casa de 1 recámara y 1 baño')}</span></p>}
+        <div class="cta-row">
+          <a class="btn btn-amber" href={SITE.quoteUrl}>{L('Get a free estimate', 'Estimado gratis')}</a>
+          <a class="btn btn-ghost" href={SITE.smsHref}>{L(`Text ${SITE.phone}`, `Texto al ${SITE.phone}`)}</a>
+        </div>
+        {lang === 'es' && <p class="es-note">El formulario y el estimado por correo están en inglés. Si prefiere español, mándenos un texto.</p>}
+      </div>
+      {hasArt && <div class="top-art"><slot name="art" /></div>}
+    </div>
+  </section>
+
+  <slot />
+
+  <section class="faq">
+    <div class="wrap faq-in">
+      <div>
+        <h2>{L('Questions', 'Preguntas')}</h2>
+        <p class="muted">{L(<Fragment>Anything else? <a href={SITE.smsHref}>Text {SITE.phone}</a> or read our <a href="/policies/">booking and cancellation policy</a>.</Fragment>, <Fragment>¿Algo más? <a href={SITE.smsHref}>Mande un texto al {SITE.phone}</a> o lea nuestra <a href="/es/policies/">política de reservas y cancelaciones</a>.</Fragment>)}</p>
+      </div>
+      <div>
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap end-in">
+      <div>
+        <h2>{L('Get an estimate', 'Pida su estimado')}</h2>
+        <p>{L('Answer a few questions about the home. The estimate comes to your email, usually within a few minutes.', 'Conteste unas preguntas sobre la casa. El estimado llega por correo electrónico, en inglés, casi siempre en unos minutos.')}</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href={SITE.quoteUrl}>{L('Get a free estimate', 'Estimado gratis')}</a>
+          <a class="btn btn-ghost" href={SITE.phoneHref}>{L('Call', 'Llame al')} {SITE.phone}</a>
+        </div>
+      </div>
+      <nav aria-label={L('Other services', 'Otros servicios')}>
+        <h3>{L('Also from us', 'También hacemos')}</h3>
+        <ul>{others.map((k) => <li><a href={to(lang, PAGES[k].path)}>{L(PAGES[k].en, PAGES[k].es)}</a></li>)}</ul>
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  /* Shared pieces the service pages use inside their own sections. */
+  .svc-band { background: var(--stone); }
+  .svc-intro { max-width: 46rem; color: var(--muted); }
+  .rooms { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 4rem); }
+  .rooms h3, .notes h3 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; line-height: 1.35; margin-bottom: .75rem; }
+  .rooms ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rooms li { position: relative; padding: .6rem 0 .6rem 1.5rem; border-bottom: 1px solid var(--line); }
+  .rooms li::before { content: ''; position: absolute; left: .2rem; top: 1.25rem; width: 7px; height: 7px; background: var(--brass); }
+  .notes { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3rem); }
+  .notes p { margin: 0; color: var(--muted); }
+  .svc-more { color: var(--navy); font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--fuchsia); }
+  .svc-fine { margin: 2rem 0 0; color: var(--muted); max-width: 46rem; }
+  @media (max-width: 700px) { .rooms { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .top { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .top-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .top-in.solo { grid-template-columns: minmax(0, 54rem); }
+  .crumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .92rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .crumb a { text-underline-offset: 4px; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); margin-bottom: 1.25rem; text-wrap: balance; }
+  .top-from { font-family: var(--serif); font-size: 2.6rem; line-height: 1.1; margin: 1.75rem 0 0; }
+  .top-from small, .top-from span { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+  @media (max-width: 640px) { .top-from span { display: block; line-height: 1.4; margin-top: .35rem; } }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .es-note { margin: 1.25rem 0 0; font-size: .95rem; color: var(--muted); }
+  .top-art { justify-self: end; width: 100%; max-width: 440px; }
+  @media (max-width: 860px) { .top-in { grid-template-columns: minmax(0, 1fr); } .top-art { justify-self: stretch; max-width: 520px; } }
+
+  .faq { border-top: 1px solid var(--line); }
+  .faq-in { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3rem; }
+  .muted { color: var(--muted); }
+  @media (max-width: 860px) { .faq-in { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 1.25rem 2.5rem 1.25rem 0; font-weight: 600; font-size: 1.08rem; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); font-family: var(--serif); font-size: 1.8rem; color: var(--brass); }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--muted); padding-bottom: 1.25rem; margin: 0; max-width: 46rem; }
+
+  .end { background: var(--green); color: #E3EBE5; }
+  .end h2, .end h3 { color: #fff; }
+  .end-in { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; }
+  .end p { max-width: 32rem; }
+  .end h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+  .end ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .end li a { display: block; padding: .8rem 0; border-bottom: 1px solid rgba(255,255,255,.2); text-decoration: none; }
+  .end li a:hover { color: var(--amber); }
+  @media (max-width: 760px) { .end-in { grid-template-columns: minmax(0, 1fr); } }
+</style>

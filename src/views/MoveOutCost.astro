@@ -1,0 +1,93 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import PromoNote from '../components/PromoNote.astro';
+import { tr, to, type Lang } from '../data/i18n';
+import { FEES } from '../data/site';
+import { PAGES } from '../data/pages';
+import { price, HOMES } from '../data/pricing';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const one = HOMES[0].home;
+const move = price('move', one), deep = price('deep', one), turn = price('turn', one);
+const up = L([
+  ['Size', 'Bedrooms, bathrooms, stairs and square footage. A bathroom adds more than a bedroom because there is more to scrub.'],
+  ['Condition', 'Heavy grease in the oven, soap scum or years of dust take longer. Photos with your request help us get the number right the first time.'],
+  ['Pets', 'Hair in carpet, vents and closets adds some time.'],
+  ['Add-ons', 'Interior windows, detailed blinds, wall spot-washing, the garage and the patio are separate, so you only pay for them if you want them.'],
+  ['Where you are', `Durham and RTP have no travel fee. Chapel Hill, Morrisville and Cary add $${FEES.areaFee}.`],
+  ['Short notice', `Inside 48 hours, if we have an opening, there is a $${FEES.rushFee} rush fee.`],
+], [
+  ['Tamaño', 'Recámaras, baños, escaleras y pies cuadrados. Un baño suma más que una recámara porque hay más que tallar.'],
+  ['Estado', 'La grasa en el horno, el sarro o años de polvo toman más tiempo. Las fotos con su solicitud nos ayudan a dar el precio correcto desde el principio.'],
+  ['Mascotas', 'El pelo en alfombras, rejillas y clósets suma algo de tiempo.'],
+  ['Extras', 'Ventanas por dentro, persianas a detalle, manchas en las paredes, garaje y patio van aparte, así solo los paga si los quiere.'],
+  ['Ubicación', `Durham y RTP no tienen cargo por viaje. Chapel Hill, Morrisville y Cary suman $${FEES.areaFee}.`],
+  ['Poca anticipación', `Con menos de 48 horas, si tenemos espacio, hay un cargo por urgencia de $${FEES.rushFee}.`],
+]);
+const options = [
+  { n: L('Move-out clean', 'Limpieza de mudanza'), p: move, d: L('Empty home, with the inside of the oven, fridge, cabinets and closets.', 'Casa vacía, con el interior del horno, refrigerador, gabinetes y clósets.'), path: PAGES.move.path },
+  { n: L('Deep clean', 'Limpieza profunda'), p: deep, d: L('Skips the inside of the appliances and cabinets. Fits when the lease only asks for a clean home, or people still live there.', 'Sin el interior de electrodomésticos y gabinetes. Sirve si el contrato solo pide la casa limpia, o si todavía vive gente ahí.'), path: PAGES.deep.path },
+  { n: L('Rental turnover', 'Entre inquilinos'), p: turn, d: L('The move-out checklist at the rate for landlords, managers and hosts who book again and again.', 'La lista de mudanza con el precio para dueños, administradores y anfitriones que reservan seguido.'), path: PAGES.turn.path },
+];
+const faq = L<[string, string][]>([
+  ['Is the oven or fridge extra?', 'No. In a move-out clean, the inside of the oven, fridge, freezer, cabinets and drawers is part of the price.'],
+  ['Can the price change on the day?', 'Only with your OK. If the home needs more than your details and photos showed, we text you photos and a new price before we start, and you decide.'],
+  ['When do I pay?', `A $${FEES.reservationFee} reservation fee holds your date and comes off your total. The rest is due after the clean, once you have your photos, by card or bank.`],
+  ['How long is an estimate good for?', '14 days.'],
+], [
+  ['¿El horno o el refrigerador se cobran aparte?', 'No. En la limpieza de mudanza, el interior del horno, refrigerador, congelador, gabinetes y cajones es parte del precio.'],
+  ['¿Puede cambiar el precio ese día?', 'Solo si nos da su OK. Si la casa necesita más de lo que mostraban sus datos y fotos, le mandamos fotos y un nuevo precio por texto antes de empezar, y usted decide.'],
+  ['¿Cuándo pago?', `Un cargo de reserva de $${FEES.reservationFee} aparta su fecha y se descuenta del total. El resto se paga después de la limpieza, cuando ya tenga sus fotos, con tarjeta o cuenta de banco.`],
+  ['¿Cuánto tiempo vale un estimado?', '14 días.'],
+]);
+---
+<ServicePage lang={lang} id="cost" faq={faq} showFrom={false}
+  title={L('Move-Out Cleaning Cost in Durham, NC | LumenWorks Cleaning', 'Costo de limpieza de mudanza en Durham | LumenWorks Cleaning')}
+  description={L(`Our move-out cleaning in Durham starts at $${move} for a 1 bedroom, 1 bath home, with the oven, fridge and cabinets included. See what raises or lowers the price.`, `Nuestra limpieza de mudanza en Durham empieza en $${move} para 1 recámara y 1 baño, con horno, refrigerador y gabinetes incluidos. Vea qué cambia el precio.`)}
+  h1={L('How much does move-out cleaning cost in Durham?', '¿Cuánto cuesta una limpieza de mudanza en Durham?')}
+  lede={L(`Ours starts at $${move} for an empty 1 bedroom, 1 bath home in normal shape. That covers the inside of the oven, fridge and cabinets, our supplies, and before and after photos. Bigger or heavier jobs cost more.`, `La nuestra empieza en $${move} para una casa vacía de 1 recámara y 1 baño en estado normal. Eso cubre el interior del horno, refrigerador y gabinetes, nuestros productos y las fotos de antes y después. Las casas más grandes o más sucias cuestan más.`)}
+>
+  <section class="svc-band">
+    <div class="wrap">
+      <h2>{L('What changes the price', 'Qué cambia el precio')}</h2>
+      <dl class="up">{up.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{L('Which clean do you need?', '¿Qué limpieza necesita?')}</h2>
+      <p class="svc-intro">{L('Starting prices for the same 1 bedroom, 1 bath home.', 'Precios iniciales para la misma casa de 1 recámara y 1 baño.')}</p>
+      <ul class="opts">
+        {options.map((o) => <li><div><h3><a href={to(lang, o.path)}>{o.n}</a></h3><p>{o.d}</p></div><span class="o-price"><small>{L('from', 'desde')}</small> ${o.p}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="svc-band">
+    <div class="wrap">
+      <h2>{L('How to keep it lower', 'Cómo pagar menos')}</h2>
+      <div class="notes">
+        <div><h3>{L('Empty it completely', 'Vacíe todo')}</h3><p>{L('Take the last bags, the food in the fridge and anything in the closets. An empty home cleans faster.', 'Saque las últimas bolsas, la comida del refrigerador y lo que quede en los clósets. Una casa vacía se limpia más rápido.')}</p></div>
+        <div><h3>{L('Book more than 48 hours out', 'Reserve con más de 48 horas')}</h3><p>{L('You skip the rush fee and get a better pick of times.', 'Se ahorra el cargo por urgencia y tiene más horarios para elegir.')}</p></div>
+        <div><h3>{L('Read the cleaning part of your lease', 'Lea la parte de limpieza de su contrato')}</h3><p>{L('Pay for what it asks for. If it says nothing about blinds or windows, you may not need those add-ons.', 'Pague por lo que pide. Si no dice nada de persianas o ventanas, quizá no necesite esos extras.')}</p></div>
+      </div>
+      <PromoNote lang={lang} />
+    </div>
+  </section>
+</ServicePage>
+<style>
+  .up { margin: 2.5rem 0 0; }
+  .up > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: .25rem 2rem; padding: 1.1rem 0; border-top: 1px solid #CFCABD; }
+  .up dt { font-weight: 600; }
+  .up dd { margin: 0; color: var(--muted); max-width: 44rem; }
+  .opts { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .opts li { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .opts h3 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin-bottom: .3rem; }
+  .opts h3 a { text-underline-offset: 5px; text-decoration-color: var(--fuchsia); }
+  .opts p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .o-price { font-family: var(--serif); font-size: 2.3rem; line-height: 1; white-space: nowrap; }
+  .o-price small { font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+  @media (max-width: 640px) { .up > div { grid-template-columns: minmax(0, 1fr); } .opts li { flex-direction: column; align-items: flex-start; gap: .75rem; } }
+</style>

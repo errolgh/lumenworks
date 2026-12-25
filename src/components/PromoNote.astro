@@ -1,0 +1,24 @@
+---
+// New-customer offer line for the service pages. Hides itself after PROMO.ends, like the homepage banner.
+// Don't use it on turnover pages: the offer isn't valid there.
+import { SITE, PROMO } from '../data/site';
+import { tr, type Lang } from '../data/i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const live = new Date() <= new Date(PROMO.ends + 'T23:59:59-05:00');
+---
+{live && (
+  <p class="promo-note" data-until={PROMO.ends}>
+    <strong>{L(`New customers: $${PROMO.amount} off your first clean`, `Clientes nuevos: $${PROMO.amount} de descuento en su primera limpieza`)}</strong> {L(`of $${PROMO.minimum} or more, booked by ${PROMO.endsLabel}.`, `de $${PROMO.minimum} o más, reservando hasta el ${PROMO.endsLabelEs}.`)} <a href={SITE.quoteUrl}>{L('Claim it on the estimate form', 'Pídalo en el formulario')}</a>
+  </p>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('.promo-note').forEach((el) => {
+    if (Date.now() > new Date(el.dataset.until + 'T23:59:59-05:00').getTime()) el.hidden = true;
+  });
+</script>
+<style>
+  .promo-note { margin: 2rem 0 0; padding: 1rem 0 1rem 1.25rem; border-left: 3px solid var(--amber); max-width: 46rem; }
+  .promo-note a { font-weight: 600; text-underline-offset: 4px; }
+</style>

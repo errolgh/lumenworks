@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../layouts/ServicePage.astro';
+import PromoNote from '../components/PromoNote.astro';
+import { tr, to, type Lang } from '../data/i18n';
+import { PAGES } from '../data/pages';
+import { BEFORE_AFTER } from '../data/photos';
+import { repeatPrice, HOMES, REPEAT_PCT } from '../data/pricing';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const L = tr(lang);
+const photo = BEFORE_AFTER[3].after;
+const plans = [
+  { h: L('Every week', 'Cada semana'), pct: REPEAT_PCT.week, p: L('Kids, pets, or a kitchen that gets used every day.', 'Niños, mascotas o una cocina que se usa todos los días.') },
+  { h: L('Every 2 weeks', 'Cada 2 semanas'), pct: REPEAT_PCT.biweek, p: L('You keep up with dishes and counters. We handle the bathrooms, floors and dust.', 'Usted se encarga de los platos y las cubiertas. Nosotros, de los baños, los pisos y el polvo.') },
+  { h: L('Every month', 'Cada mes'), pct: REPEAT_PCT.month, p: L('One or two people, no pets, and you clean a bit in between.', 'Una o dos personas, sin mascotas, y usted limpia un poco entre visitas.') },
+];
+const visit = L([
+  { h: 'Kitchen', items: ['Counters, backsplash, sink and faucet', 'Stovetop and the outside of the appliances', 'Cabinet fronts spot cleaned', 'Trash out, floor swept and mopped'] },
+  { h: 'Bathrooms', items: ['Tub and shower scrubbed', 'Toilet inside, outside, base and behind', 'Sink, counter and mirror', 'Trash out, floor mopped'] },
+  { h: 'Bedrooms', items: ['Beds made', 'Surfaces dusted', 'Floors vacuumed or mopped'] },
+  { h: 'Living areas', items: ['Shelves and surfaces dusted', 'Glass and mirrors', 'Sofa cushions vacuumed', 'All floors vacuumed and mopped'] },
+], [
+  { h: 'Cocina', items: ['Cubiertas, pared de la cocina, fregadero y llave', 'Estufa y electrodomésticos por fuera', 'Manchas en los frentes de gabinetes', 'Basura afuera, piso barrido y trapeado'] },
+  { h: 'Baños', items: ['Tina y regadera talladas', 'Inodoro por dentro, por fuera, la base y atrás', 'Lavabo, cubierta y espejo', 'Basura afuera, piso trapeado'] },
+  { h: 'Recámaras', items: ['Camas tendidas', 'Superficies sin polvo', 'Pisos aspirados o trapeados'] },
+  { h: 'Sala y áreas comunes', items: ['Repisas y superficies sin polvo', 'Vidrios y espejos', 'Cojines del sofá aspirados', 'Todos los pisos aspirados y trapeados'] },
+]);
+const faq = L<[string, string][]>([
+  ['Do I sign a contract?', 'No. You pick a schedule and pay after each visit.'],
+  ['Can I skip a visit?', 'Yes. Tell us at least 24 hours ahead and we move it to another day or pick up again next time.'],
+  ['Does the first visit have to be a deep clean?', 'If the last professional cleaning was more than two months ago, we recommend it. If your home is already in good shape, a standard clean at full price works as the first visit.'],
+  ['Can I add something once in a while?', 'Yes. Inside the fridge one month, the blinds the next. Text us before the visit so we plan the time.'],
+  ['Do I get photos every time?', 'Yes. Photos come after every visit, then your invoice.'],
+], [
+  ['¿Tengo que firmar un contrato?', 'No. Usted elige la frecuencia y paga después de cada visita.'],
+  ['¿Puedo saltarme una visita?', 'Sí. Avísenos al menos 24 horas antes y la pasamos a otro día o seguimos la próxima vez.'],
+  ['¿La primera visita tiene que ser profunda?', 'Si la última limpieza profesional fue hace más de dos meses, la recomendamos. Si su casa ya está en buen estado, una limpieza estándar a precio completo sirve como primera visita.'],
+  ['¿Puedo agregar algo de vez en cuando?', 'Sí. El interior del refrigerador un mes, las persianas el siguiente. Mándenos un texto antes de la visita para apartar el tiempo.'],
+  ['¿Recibo fotos cada vez?', 'Sí. Las fotos llegan después de cada visita, y luego su factura.'],
+]);
+---
+<ServicePage lang={lang} id="recurring" faq={faq} showFrom={false}
+  title={L('Recurring House Cleaning in Durham, NC | LumenWorks Cleaning', 'Limpieza regular de casas en Durham, NC | LumenWorks Cleaning')}
+  description={L(`Weekly, every two weeks or monthly house cleaning in Durham and the Triangle. Up to ${REPEAT_PCT.week}% off after the first clean, no contract, photos after every visit.`, `Limpieza de casas cada semana, cada dos semanas o cada mes en Durham y el Triángulo. Hasta ${REPEAT_PCT.week}% menos después de la primera, sin contrato y con fotos.`)}
+  h1={L('Recurring house cleaning in Durham', 'Limpieza regular de casas en Durham')}
+  lede={L(`Pick a schedule and the bathrooms, floors and dusting stop being your weekend. After the first clean, every visit costs less, up to ${REPEAT_PCT.week}% off.`, `Elija una frecuencia y los baños, los pisos y el polvo dejan de ser su fin de semana. Después de la primera limpieza, cada visita cuesta menos, hasta ${REPEAT_PCT.week}% de descuento.`)}
+>
+  {photo && <Image slot="art" src={photo} alt={L('A clean carpeted sunroom with bright windows', 'Un solárium limpio con alfombra y ventanas luminosas')} widths={[480, 900]} sizes="(max-width: 860px) 100vw, 440px" class="rec-img" loading="eager" />}
+
+  <section class="svc-band">
+    <div class="wrap">
+      <h2>{L('How often?', '¿Con qué frecuencia?')}</h2>
+      <div class="plans">
+        {plans.map((x) => (
+          <div>
+            <h3>{x.h}</h3>
+            <p class="pl-price"><small>{L('from', 'desde')}</small> ${repeatPrice(HOMES[0].home, x.pct)}</p>
+            <p class="pl-off">{L(`${x.pct}% off every visit after the first`, `${x.pct}% menos en cada visita después de la primera`)}</p>
+            <p>{x.p}</p>
+          </div>
+        ))}
+      </div>
+      <p class="svc-fine">{L('Prices are for a 1 bedroom, 1 bath home in good shape. The first clean is full price because it takes longer. Change your schedule whenever you like.', 'Los precios son para una casa de 1 recámara y 1 baño en buen estado. La primera limpieza es a precio completo porque toma más tiempo. Puede cambiar la frecuencia cuando quiera.')}</p>
+      <PromoNote lang={lang} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{L('What we do each visit', 'Qué hacemos en cada visita')}</h2>
+      <div class="rooms">{visit.map((r) => <div><h3>{r.h}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+      <p class="svc-fine"><a class="svc-more" href={to(lang, PAGES.deep.path)}>{L('Baseboards, vents and grout are part of a deep clean', 'Los zócalos, las rejillas y las juntas son parte de la limpieza profunda')}</a></p>
+    </div>
+  </section>
+</ServicePage>
+<style>
+  :global(.rec-img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 50%; }
+  .plans { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #CFCABD; border: 1px solid #CFCABD; }
+  .plans > div { background: var(--paper); padding: 1.75rem 1.5rem; }
+  .plans h3 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin-bottom: .9rem; }
+  .plans p { margin: 0; color: var(--muted); }
+  .plans .pl-price { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--navy); }
+  .pl-price small { font-family: var(--sans); font-size: .95rem; color: var(--muted); }
+  .plans .pl-off { color: var(--navy); font-weight: 600; margin: .6rem 0 1rem; }
+  @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+</style>

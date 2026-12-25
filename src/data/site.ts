@@ -4,8 +4,7 @@ import type { Svc } from './pricing';
 // lead auto-quote script (Prices tab). Change all of them together.
 
 export const SITE = {
-  name: 'LumenWorks',
-  descriptor: 'Cleaning and Property Services',
+  name: 'LumenWorks Cleaning', // same as on Facebook, Nextdoor and Instagram
   url: 'https://getlumenworks.com',
   phone: '(919) 201-6167',
   phoneHref: 'tel:+19192016167',
@@ -14,6 +13,7 @@ export const SITE = {
   quoteUrl: 'https://tally.so/r/7X2BaR',
   facebook: 'https://www.facebook.com/profile.php?id=61597212695873',
   nextdoor: 'https://nextdoor.com/page/lumenworks-durham-nc/',
+  instagram: 'https://www.instagram.com/lumenworkscleaning',
   areas: ['Durham', 'Chapel Hill', 'Research Triangle Park', 'Morrisville', 'Cary'],
   // When customers can reach us (same as the Google listing), not when cleaners are free.
   hours: 'Open every day, 8 AM to 8 PM',

@@ -32,7 +32,8 @@ export function price(svc: Svc, h: Home): number {
 }
 
 export function repeatPrice(h: Home, pct: number): number {
-  return Math.ceil((price('std', h) * (1 - pct / 100)) / 5) * 5;
+  // Rounds down, like the calculator, so nobody gets less than the advertised %.
+  return Math.floor((price('std', h) * (1 - pct / 100)) / 5) * 5;
 }
 
 export const HOMES: { label: string; short: string; home: Home }[] = [

@@ -16,14 +16,14 @@ const smsApply = `${SITE.smsHref}?&body=CLEANER`;
 const GET = L([
   ['You keep the full estimate', 'Every job has an estimated time, and that is what you are paid for. Finish a 4 hour job in 3 and a half and you still get all 4.'],
   ['No selling, no chasing payments', 'We find the customers, set the price and handle the billing. You get the address, the checklist and how to get in.'],
-  ['Weekday daytime work', 'Jobs are during the day, Monday to Friday. You tell us which days work and take the jobs that fit.'],
+  ['You pick your days', 'Jobs can be any day of the week, 8 AM to 8 PM. Tell us when you are free and take the jobs that fit.'],
   ['Wasted trips are paid', 'If a customer cancels within 3 hours of the start or you can\'t get in, you get $25 for the trip.'],
   ['Help with supplies', 'We provide the specialty products and add a supply allowance to each job.'],
   ['Room to grow', 'More homes as we grow, and commercial jobs later on.'],
 ], [
   ['Se le paga el estimado completo', 'Cada trabajo tiene un tiempo estimado, y eso es lo que se le paga. Si termina un trabajo de 4 horas en 3 y media, igual cobra las 4.'],
   ['Sin vender ni andar cobrando', 'Nosotros conseguimos a los clientes, ponemos el precio y cobramos. Usted recibe la dirección, la lista de tareas y cómo entrar.'],
-  ['Trabajo de día, entre semana', 'Los trabajos son de día, de lunes a viernes. Usted nos dice qué días puede y toma los trabajos que le convengan.'],
+  ['Usted elige sus días', 'Hay trabajos cualquier día de la semana, de 8 a. m. a 8 p. m. Díganos cuándo puede y tome los trabajos que le convengan.'],
   ['Le pagamos los viajes perdidos', 'Si un cliente cancela dentro de las 3 horas antes de empezar o usted no puede entrar, recibe $25 por el viaje.'],
   ['Ayuda con los materiales', 'Ponemos los productos especiales y sumamos una ayuda para materiales en cada trabajo.'],
   ['Oportunidad de crecer', 'Más casas conforme crecemos, y trabajos comerciales más adelante.'],
@@ -34,14 +34,14 @@ const NEED = L([
   'House cleaning experience',
   'Your own vacuum and basic supplies',
   'A phone that can text and take photos',
-  'Free on some weekdays during the day',
+  'Some free time between 8 AM and 8 PM, any days',
   'An eye for detail. Baseboards count.',
 ], [
   'Carro confiable',
   'Experiencia limpiando casas',
   'Su propia aspiradora y productos básicos',
   'Un teléfono para mandar textos y tomar fotos',
-  'Algunos días libres entre semana, de día',
+  'Algo de tiempo libre entre 8 a. m. y 8 p. m., cualquier día',
   'Buen ojo para los detalles. Los zócalos cuentan.',
 ]);
 
@@ -74,19 +74,19 @@ const FAQ = L([
 ]);
 
 // The form always sends the English value, so applications read the same in both languages.
-const DAYS = [['Mon', 'Lun'], ['Tue', 'Mar'], ['Wed', 'Mié'], ['Thu', 'Jue'], ['Fri', 'Vie']];
+const DAYS = [['Mon', 'Lun'], ['Tue', 'Mar'], ['Wed', 'Mié'], ['Thu', 'Jue'], ['Fri', 'Vie'], ['Sat', 'Sáb'], ['Sun', 'Dom']];
 const YEARS = [['Less than 1 year', 'Menos de 1 año'], ['1 to 3 years', 'De 1 a 3 años'], ['3 to 5 years', 'De 3 a 5 años'], ['More than 5 years', 'Más de 5 años']];
 ---
 <Base lang={lang}
   careers
   title={L('House Cleaner Jobs in Durham, NC | LumenWorks Cleaning', 'Trabajos de limpieza de casas en Durham, NC | LumenWorks Cleaning')}
-  description={L('LumenWorks is hiring independent house cleaners in Durham and the Triangle. From $20 per hour, flexible weekday daytime hours, customers booked for you. Apply in two minutes.', 'LumenWorks busca personal independiente de limpieza de casas en Durham y el Triángulo. Desde $20 por hora, horario flexible de día entre semana, nosotros conseguimos a los clientes. Aplique en dos minutos.')}
+  description={L('LumenWorks is hiring independent house cleaners in Durham and the Triangle. From $20 per hour, flexible hours any day of the week, customers booked for you. Apply in two minutes.', 'LumenWorks busca personal independiente de limpieza de casas en Durham y el Triángulo. Desde $20 por hora, horario flexible cualquier día de la semana, nosotros conseguimos a los clientes. Aplique en dos minutos.')}
 >
   <section class="hero">
     <Leaf class="leaf l1" /><Leaf class="leaf l2" /><Leaf class="leaf l3" />
     <div class="wrap hero-in">
       <h1><span class="big">{L(`We're Hiring`, `Contratamos`)}</span> <span class="sub">{L(`House Cleaners`, `Personal de limpieza`)}</span></h1>
-      <p class="hero-lede">{L(`From $20 per hour. Flexible weekday daytime hours, around Durham and the Triangle, starting in January.`, `Desde $20 por hora. Horario flexible de día, entre semana, en Durham y el Triángulo, a partir de enero.`)}</p>
+      <p class="hero-lede">{L(`From $20 per hour. Flexible hours any day, 8 AM to 8 PM, around Durham and the Triangle, starting in January.`, `Desde $20 por hora. Horario flexible cualquier día, de 8 a. m. a 8 p. m., en Durham y el Triángulo, a partir de enero.`)}</p>
       <div class="cta-row">
         <a class="btn btn-amber" href="#apply">{L(`Apply now`, `Aplicar`)}</a>
         <a class="btn btn-ghost" href={smsApply}>{L(`Text CLEANER to ${SITE.phone}`, `Mande CLEANER al ${SITE.phone}`)}</a>

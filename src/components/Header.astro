@@ -15,10 +15,10 @@ const p = enPath === '/' ? '' : home;
     <span>{careers ? L('Now hiring house cleaners in Durham and the Triangle.', 'Buscamos personal de limpieza en Durham y el Triángulo.') : L(`Home cleaning in Durham and the Triangle. ${SITE.hours}.`, `Limpieza de casas en Durham y el Triángulo. ${SITE.hoursEs}.`)}</span>
     <div class="util-r">
       <a href={SITE.smsHref}><span class="wide">{L('Call or text', 'Llame o mande un texto:')} </span>{SITE.phone}</a>
-      {/* One button: shows the language you're reading (Errol's pick). Tapping it opens the same page in the other one. */}
+      {/* One button, written in the other language so its readers spot it. Opens the same page in that language. */}
       {lang === 'es'
-        ? <a class="lang" href={enPath} hreflang="en" aria-label="ES, español. Switch to English" title="Switch to English"><Flag country="es" />ES</a>
-        : <a class="lang" href={'/es' + enPath} hreflang="es" aria-label="EN, English. Cambiar a español" title="Cambiar a español"><Flag country="us" />EN</a>}
+        ? <a class="lang" href={enPath} hreflang="en" lang="en" title="Switch to English"><Flag country="us" />For English</a>
+        : <a class="lang" href={'/es' + enPath} hreflang="es" lang="es" title="Cambiar a español"><Flag country="es" />Para español</a>}
     </div>
   </div>
 </div>
@@ -65,9 +65,8 @@ const p = enPath === '/' ? '' : home;
   .hdr-btn { min-height: 46px; font-size: .95rem; }
   .mbar { display: none; }
   @media (max-width: 960px) { .main { display: none; } .hdr-btn { margin-left: auto; } }
+  @media (max-width: 1040px) { .util-in > span { display: none; } .util-r { flex: 1; justify-content: space-between; } }
   @media (max-width: 640px) {
-    .util-in > span { display: none; }
-    .util-r { flex: 1; justify-content: space-between; }
     .util .lang { padding-block: .4rem; }
     .wide { display: none; }
     .hdr-in { padding: .75rem 0; }

@@ -10,7 +10,7 @@ const live = new Date() <= new Date(PROMO.ends + 'T23:59:59-05:00');
 ---
 {live && (
   <p class="promo-note" data-until={PROMO.ends}>
-    <strong>{L(`New customers: $${PROMO.amount} off your first clean`, `Clientes nuevos: $${PROMO.amount} de descuento en su primera limpieza`)}</strong> {L(`of $${PROMO.minimum} or more, booked by ${PROMO.endsLabel}.`, `de $${PROMO.minimum} o más, reservando hasta el ${PROMO.endsLabelEs}.`)} <a href={SITE.quoteUrl}>{L('Claim it on the estimate form', 'Pídalo en el formulario')}</a>
+    <strong>{L(`New customers: $${PROMO.amount} off your first clean`, `Clientes nuevos: $${PROMO.amount} de descuento en su primera limpieza`)}</strong> {L(`of $${PROMO.minimum} or more, booked by ${PROMO.endsLabel}. It comes off your estimate automatically.`, `de $${PROMO.minimum} o más, reservando hasta el ${PROMO.endsLabelEs}. Se descuenta solo de su estimado.`)} <a href={SITE.quoteUrl}>{L('Get your estimate', 'Pida su estimado')}</a>
   </p>
 )}
 <script>

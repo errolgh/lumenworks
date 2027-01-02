@@ -80,8 +80,8 @@ const FAQ = L([
   {promoLive && (
     <div class="promo" data-until={PROMO.ends}>
       <div class="wrap promo-in">
-                <p>{L(<Fragment><strong>New customers: {money(PROMO.amount)} off your first clean</strong> of {money(PROMO.minimum)} or more, booked by {PROMO.endsLabel}.</Fragment>, <Fragment><strong>Clientes nuevos: {money(PROMO.amount)} de descuento en su primera limpieza</strong> de {money(PROMO.minimum)} o más, reservando hasta el {PROMO.endsLabelEs}.</Fragment>)}</p>
-        <a href={SITE.quoteUrl}>{L(`Claim it on the estimate form`, `Pídalo en el formulario`)}</a>
+                <p>{L(<Fragment><strong>New customers: {money(PROMO.amount)} off your first clean</strong> of {money(PROMO.minimum)} or more, booked by {PROMO.endsLabel}. It comes off your estimate automatically.</Fragment>, <Fragment><strong>Clientes nuevos: {money(PROMO.amount)} de descuento en su primera limpieza</strong> de {money(PROMO.minimum)} o más, reservando hasta el {PROMO.endsLabelEs}. Se descuenta solo de su estimado.</Fragment>)}</p>
+        <a href={SITE.quoteUrl}>{L(`Get your estimate`, `Pida su estimado`)}</a>
       </div>
     </div>
   )}
